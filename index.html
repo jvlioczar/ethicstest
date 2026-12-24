@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teste de Visão Moral — Compreenda como você pensa a ética</title>
+<title>Teste de Visão Moral | Compreenda como você pensa a ética</title>
+<meta name="description" content="Descubra como você pensa a ética, a moralidade e o círculo moral. Teste em quatro partes, em português e inglês.">
+<link rel="canonical" href="https://ethicstest.biblioverse.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Teste de Visão Moral | Moral Outlook Test">
 <meta property="og:description" content="Descubra como você pensa a ética, moralidade e o círculo moral. / Discover how you think about ethics, morality, and the moral circle.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ethicstest.biblioverse.org/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Teste de Visão Moral | Moral Outlook Test">
 <meta name="twitter:description" content="Descubra como você pensa a ética, moralidade e o círculo moral. / Discover how you think about ethics, morality, and the moral circle.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root {
     --ethical-blue: #2A52BE;
@@ -451,6 +453,7 @@
     .share-row button { width: 100%; }
   }
 
+  .share-warning { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: var(--ink-dim); }
   .restart-btn-wrap { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; }
 
   .credits-footer {
@@ -504,6 +507,8 @@ let currentLang = detectLang();
 })();
 
 const UI_PT = {
+  pageTitle:'Teste de Visão Moral | Compreenda como você pensa a ética',
+  pageDescription:'Descubra como você pensa a ética, a moralidade e o círculo moral. Teste em quatro partes, em português e inglês.',
   kickerIntro:'TESTE ÉTICO',
   titleIntro:'Qual é a sua visão moral do mundo?',
   ledeIntro:'Toda decisão que envolve outros seres carrega uma teoria sobre como devemos agir, sobre quem merece consideração e sobre o que significa dizer que algo é "certo" ou "errado". Este quiz ajuda a nomear os fundamentos que você já usa.',
@@ -514,12 +519,13 @@ const UI_PT = {
     ['IV','Abertura moral e intelectual','Como você lida com argumentos, evidências, incerteza e revisão de crenças.'],
   ],
   ctaStart:'Começar o teste',
-  privacyNote:'Nenhum dado é coletado neste teste. Fique tranquilo: suas respostas são processadas apenas no seu próprio navegador.',
+  privacyNote:'As suas respostas não são coletadas nem enviadas: ficam só no seu navegador e somem quando você fecha ou recarrega a página. O serviço que hospeda o site (GitHub Pages) registra o endereço IP das visitas, por segurança.',
   backBtn:'← Voltar',
   progressLabel:'Progresso',
   restartBtn:'↻ Refazer o teste',
   shareTitle:'Compartilhe seu mapa ético',
   shareText:'Seu resultado neste teste ético:',
+  shareWarning:'Atenção: o link contém as suas respostas. Quem receber o link pode descobrir o que você respondeu.',
   copyLink:'Copiar link do resultado',
   linkCopied:'✓ Link copiado!',
   mapButton:'Ver o mapa completo do teste',
@@ -535,6 +541,8 @@ const UI_PT = {
   closing:[
     'Essas quatro dimensões são distintas, mas interligadas. As categorias não são caixas rígidas: é comum ter elementos de mais de uma posição e refiná-las ao longo da vida.'
   ],
+  resultWord:'Resultado',
+  continueBtn:'Continuar →',
   continuePartPrefix:'Continuar para a Parte ',
   continueFinal:'Ver meu mapa ético completo',
   opposeLabel:'Visão Contrária / Sistema de Oposição: ',
@@ -546,6 +554,8 @@ const UI_PT = {
 };
 
 const UI_EN = {
+  pageTitle:'Moral Outlook Test | Understand how you think about ethics',
+  pageDescription:'Discover how you think about ethics, morality and the moral circle. A four-part test, in English and Portuguese.',
   kickerIntro:'ETHICAL TEST',
   titleIntro:'What is your moral worldview?',
   ledeIntro:'Every decision involving other beings carries a theory about how we should act, who deserves consideration, and what it means to call something "right" or "wrong". This quiz helps name the foundations you already use.',
@@ -556,12 +566,13 @@ const UI_EN = {
     ['IV','Moral and Intellectual Openness','How you handle arguments, evidence, uncertainty, and revising beliefs.'],
   ],
   ctaStart:'Start Test',
-  privacyNote:'No data is collected in this test. Rest assured: your answers are processed only within your browser.',
+  privacyNote:'Your answers are not collected or sent anywhere: they stay in your browser and disappear when you close or reload the page. The service that hosts this site (GitHub Pages) logs the IP address of each visit, for security.',
   backBtn:'← Back',
   progressLabel:'Progress',
   restartBtn:'↻ Retake test',
   shareTitle:'Share your ethical map',
   shareText:'Your result in this ethical test:',
+  shareWarning:'Please note: the link contains your answers. Anyone who has it can find out what you answered.',
   copyLink:'Copy result link',
   linkCopied:'✓ Link copied!',
   mapButton:'See the full test map',
@@ -577,6 +588,8 @@ const UI_EN = {
   closing:[
     'These four dimensions are distinct yet interconnected. The categories are not rigid boxes: it is common to hold elements of multiple positions over time.'
   ],
+  resultWord:'Result',
+  continueBtn:'Continue →',
   continuePartPrefix:'Continue to Part ',
   continueFinal:'See my full ethical map',
   opposeLabel:'Opposing View / System of Opposition: ',
@@ -777,7 +790,7 @@ const PARTS_PT = [
       c3:{
         type:'multi_select',
         text:'Quais destas características influenciam quem deve receber prioridade ou consideração moral no seu círculo? (Selecione todas que se aplicam)',
-        noneOption:'Nenhuma das opções abaixo (Considero todos igualmente sem restrições de grupo)',
+        noneOption:'Nenhuma das opções acima (Considero todos igualmente sem restrições de grupo)',
         options:[
           {label:'Prioridade aos membros da minha nação', val:'nacionalista'},
           {label:'Prioridade aos membros da minha raça', val:'racista'},
@@ -792,7 +805,7 @@ const PARTS_PT = [
           {label:'Prioridade a padrões corporais ou estéticos específicos', val:'lookista'},
           {label:'Prioridade a uma determinada faixa etária', val:'etarista'},
           {label:'Prioridade a um determinado tamanho ou peso corporal', val:'tamanhista'},
-          {label:'Prioridade a quem fala determinada língua ou sotaque', val:'linguista'},
+          {label:'Prioridade a quem fala determinada língua ou sotaque', val:'linguicista'},
           {label:'Prioridade a seres orgânicos contra outras formas de existência', val:'substratista'},
           {label:'Prioridade exclusiva ou quase exclusiva a seres humanos em relação a outros animais', val:'antropocêntrica'},
         ],
@@ -827,7 +840,7 @@ const PARTS_PT = [
       c4:{
         type:'multi_select',
         text:'Quais destes seres, grupos ou entidades recebem consideração moral direta da sua parte? (Selecione todos que se aplicam)',
-        help: '<p>Marque a primeira opção se você acha que deveríamos valorizar e não prejudicar todos os indivíduos da espécie humana. Marque a segunda se acha que devemos valorizar todos os animais que possuem senciência — as duas não podem ser marcadas juntas, porque a segunda opção já inclui todos os humanos, que também são animais sencientes. Marcar essa segunda opção abre duas perguntas extras sobre se a inteligência muda o peso do sofrimento, e se o futuro importa tanto quanto o presente.</p><p>Marque a terceira opção se você considera toda vida orgânica, incluindo plantas e outros seres vivos, mesmo aqueles que não possuem sistema nervoso ou senciência.</p><p>Marque a quarta opção se pensa que devemos conservar ecossistemas, espécies e biodiversidade porque há algo especial em mantê-los da forma como são — essa opção trata a natureza como um sistema, e não como indivíduos.</p><p>Por exemplo: um mosquito sente dor? Se você acha que sim, ele entra em "animais sencientes". Já uma floresta antiga, mesmo sem "sentir" nada, pode ainda importar moralmente como um todo — é isso que a opção "ecossistemas" tenta capturar.</p>',
+        help: '<p>Marque a primeira opção se você acha que deveríamos valorizar e não prejudicar todos os indivíduos da espécie humana. Marque a segunda se acha que devemos valorizar todos os animais que possuem senciência — as duas não podem ser marcadas juntas, porque a segunda opção já inclui todos os humanos, que também são animais sencientes. Marcar essa segunda opção abre duas perguntas extras sobre se a inteligência muda o peso do sofrimento, e se o futuro importa tanto quanto o presente.</p><p>Marque a terceira opção se você acha que inteligências artificiais e robôs capazes de ter experiências, caso existam, também merecem consideração.</p><p>Marque a quarta opção se você considera toda vida orgânica, incluindo plantas e outros seres vivos, mesmo aqueles que não possuem sistema nervoso ou senciência.</p><p>Marque a quinta opção se pensa que devemos conservar ecossistemas, espécies e biodiversidade porque há algo especial em mantê-los da forma como são — essa opção trata a natureza como um sistema, e não como indivíduos.</p><p>Por exemplo: um mosquito sente dor? Se você acha que sim, ele entra em "animais sencientes". Já uma floresta antiga, mesmo sem "sentir" nada, pode ainda importar moralmente como um todo — é isso que a opção "ecossistemas" tenta capturar.</p>',
         noneOption:'Nenhum destes',
         options:[
           {label:'Todos os seres humanos', val:'Humanos'},
@@ -924,7 +937,7 @@ const PARTS_PT = [
              level = 4;
           } else if (hasHum) {
              title = 'Antropocentrismo Exclusivo';
-             level = 3;
+             level = 4;
              desc = 'Sua consideração ética central se restringe à espécie humana. Os demais animais e o meio ambiente são vistos primariamente sob um enfoque instrumental, recebendo no máximo consideração indireta, derivada do interesse que representam para as sociedades humanas.';
           } else if (sels.length === 0) {
              title = 'Nenhuma Consideração Moral Direta Atribuída';
@@ -959,12 +972,13 @@ const PARTS_PT = [
     key:'meta', label:'Parte 3 · Fundamentos metaéticos', root:'m1',
     nodes:{
       m1:{type:'question', text:'Existem fatos morais objetivos que seriam verdadeiros independentemente do que qualquer pessoa ou cultura acredite?',
-        help: '<p>Pense na afirmação "torturar um inocente por diversão é errado" e nas quatro formas de encarar isso:</p><p><b>Sim:</b> essa afirmação é verdadeira não importa o que ninguém pense — como "a Terra gira em torno do Sol". Mesmo se todo mundo discordasse, continuaria sendo verdade.</p><p><b>Não, mas relativa a um referencial:</b> a afirmação pode ser verdadeira ou falsa, mas só dentro de um padrão específico — como dizer que uma piada é engraçada. Não existe um padrão universal, mas ainda faz sentido falar em "certo" e "errado" dentro de cada referencial.</p><p><b>Não, nem chega a ser verdadeira ou falsa:</b> a afirmação não descreve fato nenhum — dizer isso seria parecido com fazer uma careta de nojo ou vaiar algo. Expressa uma reação, não uma alegação que possa ser verdadeira ou falsa.</p><p><b>Recusar a pergunta:</b> talvez a própria pergunta já esteja mal colocada — como perguntar se o xadrez é "verdadeiro". Você pode aceitar a prática moral tal como ela funciona, sem precisar decidir entre essas alternativas.</p>',
+        help: '<p>Pense na afirmação "torturar um inocente por diversão é errado" e nas cinco formas de encarar isso:</p><p><b>Sim:</b> essa afirmação é verdadeira não importa o que ninguém pense — como "a Terra gira em torno do Sol". Mesmo se todo mundo discordasse, continuaria sendo verdade.</p><p><b>Não, mas relativa a um referencial:</b> a afirmação pode ser verdadeira ou falsa, mas só dentro de um padrão específico — como dizer que uma piada é engraçada. Não existe um padrão universal, mas ainda faz sentido falar em "certo" e "errado" dentro de cada referencial.</p><p><b>Não, nem chega a ser verdadeira ou falsa:</b> a afirmação não descreve fato nenhum — dizer isso seria parecido com fazer uma careta de nojo ou vaiar algo. Expressa uma reação, não uma alegação que possa ser verdadeira ou falsa.</p><p><b>Recusar a pergunta:</b> talvez a própria pergunta já esteja mal colocada — como perguntar se o xadrez é "verdadeiro". Você pode aceitar a prática moral tal como ela funciona, sem precisar decidir entre essas alternativas.</p><p><b>Não, todas são falsas:</b> a afirmação tenta descrever um fato, assim como "a Terra gira em torno do Sol", mas não existe nenhum fato moral para ela descrever. Por isso ela é falsa, e dizer que torturar é moralmente certo também seria.</p>',
         options:[
         {label:'Sim', next:'m2'},
         {label:'Não, mas as afirmações morais ainda podem ser verdadeiras ou falsas dentro de algum referencial', next:'m3'},
         {label:'Não, afirmações morais nem chegam a ser verdadeiras ou falsas — são apenas expressões de atitude', next:'m_noncog'},
-        {label:'Prefiro recusar essa pergunta — ela parte de pressupostos que não preciso aceitar', next:'r_quietismo'}
+        {label:'Prefiro recusar essa pergunta — ela parte de pressupostos que não preciso aceitar', next:'r_quietismo'},
+        {label:'Não: as afirmações morais tentam descrever fatos objetivos, mas são todas falsas, porque esses fatos não existem', next:'r_error', linkMoves:[{radix:4, value:1}, {radix:2, value:1}]}
       ]},
 
       m2:{type:'question', text:'Esses fatos morais objetivos podem ser reduzidos a fatos naturais (físicos, biológicos, como o bem-estar empírico) ou eles são de uma dimensão própria, irreduzível (sui generis)?',
@@ -1014,9 +1028,9 @@ const PARTS_PT = [
           const sels = a.t_contract_selections || [];
           if(sels.length === 0){
             return {
-              title:'Realismo Moral',
-              meta: [{ label: 'Subcorrente', value: 'Construtivismo Contratualista' }],
-              body:['Você usa a racionalidade como critério para descobrir as regras morais corretas, mesmo sem se identificar com nenhuma formulação específica do contrato social listada.']
+              title:'Construtivismo',
+              meta: [{ label: 'Subcorrente', value: 'Contratualista' }],
+              body:['Você usa a racionalidade como critério para chegar às regras morais corretas, construídas a partir do que pessoas racionais aceitariam, mesmo sem se identificar com nenhuma formulação específica do contrato social listada.']
             };
           }
           const descMap = {
@@ -1025,10 +1039,10 @@ const PARTS_PT = [
             'Escanloniano': 'uma regra só é válida se ninguém, agindo de boa-fé, pudesse recusá-la com uma razão de peso',
             'Estendido': 'esse véu da ignorância também deveria esconder a espécie a que pertencemos — por isso, o especismo não passaria no teste da imparcialidade, já que na prática só é defendido porque sabemos de antemão que somos humanos, que não seremos as vítimas desse arranjo e que colheremos seus benefícios'
           };
-          const body = 'Você usa a racionalidade como critério para descobrir as regras morais corretas. Na sua visão: ' + sels.map(s => descMap[s]).join('; e ') + '.';
+          const body = 'Você usa a racionalidade como critério para chegar às regras morais corretas: elas são construídas a partir do que pessoas racionais aceitariam, e não descobertas como fatos independentes. Na sua visão: ' + sels.map(s => descMap[s]).join('; e ') + '.';
           return {
-            title: 'Realismo Moral',
-            meta: [{ label: 'Subcorrente', value: 'Construtivismo Contratualista (' + sels.join(' + ') + ')' }],
+            title: 'Construtivismo',
+            meta: [{ label: 'Subcorrente', value: 'Contratualista (' + sels.join(' + ') + ')' }],
             body: [body]
           };
         }
@@ -1059,7 +1073,7 @@ const PARTS_PT = [
     nodes:{
       o1:{type:'question', text:'Quando você encontra argumentos fortes e novas evidências que entram em conflito com uma crença moral sua, quão disposto está a mudar de ideia?', options:[
         {label:'Muito disposto — se as razões forem melhores, devo revisar minha posição', next:'o2', set:{key:'o1Score', value:3}},
-        {label:'Moderadamente disposto — levo em consideração, mas exijo muitas evidências para mudar', next:'o2', set:{key:'o2Score', value:2}},
+        {label:'Moderadamente disposto — levo em consideração, mas exijo muitas evidências para mudar', next:'o2', set:{key:'o1Score', value:2}},
         {label:'Pouco disposto — minhas convicções morais costumam se manter firmes', next:'o2', set:{key:'o1Score', value:1}}
       ]},
       o2:{type:'question', text:'Qual atitude descreve melhor o seu nível de ceticismo frente a ideias inovadoras ou de confiança frente a ideias estabelecidas?', options:[
@@ -1110,15 +1124,15 @@ const PARTS_EN = [
   {
     key:'theory', label:'Part 1 · Normative Ethical Theory', root:'t1',
     nodes:{
-      t1:{type:'question', text:'Do you believe there is some kind of objective moral truth that applies to everyone, regardless of culture or time?', options:[
+      t1:{type:'question', text:'Do you believe there is some kind of moral truth that applies to everyone, regardless of culture, era, or each person\'s opinion, even if it is hard to discover?', options:[
         {label:'No — right and wrong depend entirely on who is judging', next:'t_relativismo'},
-        {label:'Yes, or at least this possibility deserves serious investigation', next:'t2'},
+        {label:'Yes, or at least it is worth seriously investigating this possibility', next:'t2'},
       ]},
-      t_relativismo:{type:'question', text:'Which description of relativism or skepticism best fits your view?', options:[
+      t_relativismo:{type:'question', text:'Which of these descriptions of relativism or skepticism best describes your position?', options:[
         {label:'Right depends on the norms of each culture or society', next:'r_cultural'},
         {label:'It depends on the judgment or feeling of each person', next:'r_individual'},
         {label:'I recognize norms vary, without ruling out an underlying objective moral truth', next:'r_descritivo'},
-        {label:'Moral claims are neither true nor false — they just express attitudes', next:'r_norm_skeptic_q'},
+        {label:'Actually, I think moral judgments are not even true or false — they only express attitudes', next:'r_norm_skeptic_q'},
       ]},
       r_norm_skeptic_q:{type:'question', text:'Even though you are skeptical about it, do you want to find out what your practical preferences about how to act would be?',
         options:[
@@ -1127,9 +1141,9 @@ const PARTS_EN = [
         ]
       },
       r_norm_skeptic:{type:'result', tag:'Normative Ethics · Skepticism', title:'Normative Skepticism', body:['By claiming that moral judgments are neither true nor false, you take a skeptical stance toward the very question that underlies normative ethics: "what is the correct theory of how to act?" If statements like "consequences are what matters" or "certain rules can never be violated" do not describe facts, they cannot be right or wrong in the usual sense — there is, for you, no "true normative theory" waiting to be discovered. This does not mean you lack practical preferences about how to act; only that, in your view, those preferences express attitudes and personal commitments, not discoveries about an independent moral truth. This same question is explored in more depth in Part 3 of this test, on metaethical foundations.']},
-      r_cultural:{type:'result', tag:'Normative Ethics · Relativism', title:'Cultural Relativism', body:['What is morally right or wrong depends on the prevailing norms in each culture or society.']},
-      r_individual:{type:'result', tag:'Normative Ethics · Relativism', title:'Individual Relativism (Subjectivism)', body:['What is right or wrong depends on personal judgment, feeling, or preference.']},
-      r_descritivo:{type:'result', tag:'Normative Ethics · Relativism', title:'Descriptive Relativism', body:['Norms vary across cultures, but this does not rule out underlying objective truths.']},
+      r_cultural:{type:'result', tag:'Normative Ethics · Relativism', title:'Cultural Relativism', body:['What is morally right or wrong depends strictly on the norms, beliefs, and practices prevailing in each culture or society. From this perspective, there is no universal or external moral standard valid for judging cultures from the outside. Morality is seen purely as a collective and historical construction.']},
+      r_individual:{type:'result', tag:'Normative Ethics · Relativism', title:'Individual Relativism (Subjectivism)', body:['What is right or wrong depends exclusively on the judgment, feeling, or personal preference of each individual. Morality is, ultimately, an entirely subjective choice. What is a moral "truth" for one person may not be for another, and there is no basis for imposing it.']},
+      r_descritivo:{type:'result', tag:'Normative Ethics · Relativism', title:'Descriptive Relativism', body:['You recognize the deep sociocultural variation of norms as an undeniable empirical fact about humanity, but you believe that this diversity of opinions does not necessarily rule out an underlying objective moral truth that we may still be trying to discover.']},
 
       t2:{type:'question', text:'When deciding if an action is right or wrong, what do you consider fundamental?',
         help: '<p>Think of an example: telling a small lie to spare a friend\'s feelings.</p><p>Focusing on the <b>outcome</b> means asking: does this lie make things better or worse overall, considering everyone affected?</p><p>Focusing on <b>rules or duties</b> means asking: lying is wrong in itself, so you should not do it — even if it seems to produce a good result.</p><p>Focusing on <b>character</b> means asking: what kind of person am I by lying here — am I being kind, or cowardly for avoiding a hard conversation?</p><p>Focusing on <b>self-interest</b> means asking: what is best for me in this situation, regardless of the effect on others?</p>',
@@ -1137,65 +1151,65 @@ const PARTS_EN = [
         {label:'The outcome of the choice: whether the resulting world is better than alternatives', next:'t3_ato_regra'},
         {label:'Whether it respects certain rules, duties, or rights — regardless of the outcome', next:'t2b'},
         {label:'The kind of person performing it and the character traits it expresses', next:'t_character'},
-        {label:'Whether it promotes my self-interest', next:'t_egoism'},
+        {label:'Whether it promotes my own interest — because that is the very definition of right', next:'t_egoism'},
       ]},
       t2b:{type:'question', text:'What grounds these rules or duties?', options:[
         {label:'The will or commands of a divine authority', next:'t_divine'},
         {label:'Reason, universal rights, or moral principles independent of religion', next:'t_deontology'},
       ]},
       
-      t_divine:{type:'question', text:'Which view on the relationship between goodness and God best describes yours?', options:[
-        {label:'Good is good simply because God commands it', next:'r_divine_a'},
-        {label:'God commands the good because His nature is perfectly loving', next:'r_divine_b'},
+      t_divine:{type:'question', text:'Which of these views on the relationship between what is right and God best describes your position?', options:[
+        {label:'Something is good simply because God commands it; there is no standard of goodness independent of the divine will', next:'r_divine_a'},
+        {label:'God commands what is good because He is, by nature, perfectly loving; the divine will expresses goodness, it does not create it arbitrarily', next:'r_divine_b'},
       ]},
-      r_divine_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Divine Command Theory (Traditional)', 'Divine Command Theory (Traditional)', 'Normative Ethics', 'Actions are right because God commands them and wrong because He forbids them.'); }},
-      r_divine_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Divine Command Theory (Modified)', 'Divine Command Theory (Modified)', 'Normative Ethics', 'God commands what is good because His nature is loving. His will expresses goodness.'); }},
+      r_divine_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Divine Command Theory (Traditional)', 'Divine Command Theory (Traditional)', 'Normative Ethics', 'An action is right simply because God commands it and wrong because He forbids it. The ultimate foundation of morality lies purely in the sovereign divine will. This implies that there is no independent standard of goodness; morality is structurally defined by God\'s decree.'); }},
+      r_divine_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Divine Command Theory (Modified)', 'Divine Command Theory (Modified)', 'Normative Ethics', 'God commands what is good because His very essence and nature are perfectly loving, just, and good. The divine will expresses goodness, but does not create it in a purely arbitrary way. There is a standard of good intrinsic to God\'s own unchanging nature.'); }},
 
       t_deontology:{type:'question', text:'Which view on moral duties best describes yours?', options:[
         {label:'Certain moral restrictions can never be violated, whatever the cost', next:'r_deon_a'},
         {label:'They hold in most cases, but yield if consequences are catastrophic', next:'r_deon_b'},
-        {label:'Respecting basic rights acts as a "trump" against outcome calculation', next:'r_deon_c'},
-        {label:'It matters most whether harm was intended or merely foreseen as a side-effect', next:'r_deon_d'},
-        {label:'There are various duties that can conflict without a fixed hierarchy', next:'r_deon_e'},
+        {label:'What is fundamental is respecting basic rights as "trumps" against the calculation of outcomes', next:'r_deon_c'},
+        {label:'What matters is whether the harm was intended or only foreseen as a side effect', next:'r_deon_d'},
+        {label:'There are several duties (not lying, being just, making amends) that can conflict without a fixed hierarchy', next:'r_deon_e'},
       ]},
-      r_deon_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Absolutist Deontology', 'Absolutist Deontology', 'Normative Ethics', 'Certain restrictions can never be violated, even to produce a vastly better outcome.'); }},
-      r_deon_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Threshold Deontology', 'Threshold Deontology', 'Normative Ethics', 'Restrictions apply in most cases but can be overridden by catastrophic consequences.'); }},
-      r_deon_c:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Rights-based Deontology', 'Rights-based Deontology', 'Normative Ethics', 'Violating a basic moral right is wrong regardless of the consequences.'); }},
-      r_deon_d:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Doctrine of Double Effect', 'Doctrine of Double Effect', 'Normative Ethics', 'What matters is whether harm was intended as a means, or just foreseen as a side-effect.'); }},
-      r_deon_e:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Pluralist Deontology', 'Pluralist Deontology', 'Normative Ethics', 'There are multiple independent duties. Practical judgment must weigh them when they conflict.'); }},
+      r_deon_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Absolutist Deontology', 'Absolutist Deontology', 'Normative Ethics', 'Certain moral restrictions (such as not lying, not torturing, or not killing innocents) are categorical duties that can never be violated, even if breaking them could prevent a great disaster. Moral duty is absolute, non-negotiable, and independent of utilitarian calculations about outcomes: the ends never justify corrupt means.'); }},
+      r_deon_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Threshold Deontology', 'Threshold Deontology', 'Normative Ethics', 'Moral restrictions and rules hold strictly in the vast majority of everyday cases and structure our social life. However, these ironclad rules can (and should) be violated or suspended if the consequences of following them rigidly cross a threshold that proves flagrantly catastrophic.'); }},
+      r_deon_c:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Rights-based Deontology', 'Rights-based Deontology', 'Normative Ethics', 'What grounds and legitimizes your moral restrictions is inviolable respect for basic moral rights inherent to individuals. These rights work as true protective "trumps" that block any attempt to sacrifice the individual in the name of the greater good or of the utility and convenience of the collective.'); }},
+      r_deon_d:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Doctrine of Double Effect', 'Doctrine of Double Effect', 'Normative Ethics', 'The morality of an action often depends on the subjective intention behind it. In your view, it is morally very different to cause harm intentionally (using it as a means to an end) than to rationally foresee that harm will occur as a tragic, unintended side effect of a good action.'); }},
+      r_deon_e:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Deontological', 'toward deontology', 'Pluralist Deontology', 'Pluralist Deontology', 'Normative Ethics', 'There is not just one supreme, isolated moral principle, but several fundamental duties (such as telling the truth, repairing past harms, being just, promoting goodness). When these duties conflict in real life, there is no rigid flowchart to follow: it is up to practical judgment (wisdom) to discern which duty carries more weight in the specific context.'); }},
 
-      t_character:{type:'question', text:'When focusing on the person acting, what is most fundamental?', options:[
-        {label:'Cultivating virtues (courage, justice) that are valuable in themselves', next:'r_char_a'},
-        {label:'Cultivating the disposition to care for relationships and the vulnerable', next:'r_char_b'},
+      t_character:{type:'question', text:'When focusing on the person who acts, what do you consider most fundamental?', options:[
+        {label:'Cultivating virtues (courage, justice, compassion) that are valuable in themselves', next:'r_char_a'},
+        {label:'Cultivating the disposition to care for relationships and for the most vulnerable', next:'r_char_b'},
       ]},
-      r_char_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Character-based', 'toward character-based ethics', 'Virtue Ethics', 'Virtue Ethics', 'Normative Ethics', 'Morality is about cultivating a virtuous character and practical wisdom.'); }},
-      r_char_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Character-based', 'toward character-based ethics', 'Ethics of Care', 'Ethics of Care', 'Normative Ethics', 'The core of morality is caring for those dependent on us and focusing on relationships.'); }},
+      r_char_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Character-based', 'toward character-based ethics', 'Virtue Ethics', 'Virtue Ethics', 'Normative Ethics', 'The center of moral life is not the mechanical application of restrictive rules or the cold calculation of future consequences, but the continuous, organic effort to cultivate a virtuous character (including traits such as courage, compassion, practical wisdom, and justice). The main focus turns to the formative question: "what kind of person should I become in order to flourish?"'); }},
+      r_char_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Character-based', 'toward character-based ethics', 'Ethics of Care', 'Ethics of Care', 'Normative Ethics', 'The most fundamental and valuable moral trait to cultivate is the genuine, attentive disposition to care for those who depend on us in the web of life. The ethics of care rejects excessive abstraction and directs empathetic attention to concrete interpersonal relationships, prioritizing vulnerability, emotional bonds, and real, immediate needs.'); }},
 
       t_egoism:{type:'question', text:'Which version of acting in self-interest describes your view?', options:[
-        {label:'Everyone should always act in their own interest', next:'r_ego_a'},
-        {label:'I should act in my own interest, but don\'t prescribe it universally', next:'r_ego_b'},
+        {label:'Everyone should always act in their own interest; this is the rule for all', next:'r_ego_a'},
+        {label:'I should act in my own interest; I am not prescribing this to others', next:'r_ego_b'},
       ]},
-      r_ego_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Egoist', 'toward ethical egoism', 'Universal Ethical Egoism', 'Universal Ethical Egoism', 'Normative Ethics', 'Every agent has a moral obligation to advance their own interest.'); }},
-      r_ego_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Egoist', 'toward ethical egoism', 'Individual Ethical Egoism', 'Individual Ethical Egoism', 'Normative Ethics', 'You act in your own interest but do not universally prescribe it to others.'); }},
+      r_ego_a:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Egoist', 'toward ethical egoism', 'Universal Ethical Egoism', 'Universal Ethical Egoism', 'Normative Ethics', 'Every moral agent has a strict ethical obligation to act constantly to maximize their own long-term personal interest. This view holds that this is not just a tactical, practical preference, but the correct universal law, which you prescribe normatively and dogmatically to everyone else.'); }},
+      r_ego_b:{type:'dynamicResult', render: function(a){ return skepticFrameEN(a, 'Egoist', 'toward ethical egoism', 'Individual Ethical Egoism', 'Individual Ethical Egoism', 'Normative Ethics', 'You adopt, as an inner guiding principle for life, acting fundamentally to maximize your own interest and happiness, but you see this essentially as a strategic, individual choice. You are cautious or neutral about prescribing or demanding universally that the rest of society operate with this same kind of dogmatic egoism.'); }},
 
-      t3_ato_regra:{type:'question', text:'Should consequences be evaluated for each act individually, evaluated on general rules, or combining both?',
+      t3_ato_regra:{type:'question', text:'For you, should consequences be analyzed by evaluating each action individually, by evaluating general rules, or by combining both?',
         help: '<p>Think of an example: deciding whether it is right to break a promise when, just this once, doing so seems to produce a better outcome.</p><p>Judging <b>case by case</b> means evaluating this specific situation by the outcome it produces right now, without sticking to a general pattern.</p><p>Judging by <b>general rule</b> means asking: if everyone could break promises under these conditions, would the overall result be good? If not, you keep the promise even here.</p><p>The <b>hybrid</b> path means following the general rule most of the time, but allowing an exception in truly extreme situations.</p>',
         options:[
-        {label:'Act by act — what matters is the outcome of the specific available action', next:'t_conseq', set:{key:'actRule', value:'Act Consequentialism'}},
-        {label:'General rules — what matters is which rule, if followed, generates the best outcome', next:'t_conseq', set:{key:'actRule', value:'Rule Consequentialism'}},
-        {label:'Two-level — general rules for daily practice, but act calculation for critical reflection', next:'t_conseq', set:{key:'actRule', value:'Two-Level Consequentialism'}},
+        {label:'Act by act — what matters is the outcome of the specific action available at the moment', next:'t_conseq', set:{key:'actRule', value:'Act Consequentialism'}},
+        {label:'General rules — what matters is which rule, if followed by everyone, would generate the best outcome', next:'t_conseq', set:{key:'actRule', value:'Rule Consequentialism'}},
+        {label:'Two-level — general rules in daily practice, but act-focused calculation for reflection and critical situations', next:'t_conseq', set:{key:'actRule', value:'Two-Level Consequentialism'}},
       ]},
 
       t_conseq:{
         type:'multi_select',
-        text:'How do you evaluate which outcome is "best" when a decision affects many? (Select all that apply)',
+        text:'How do you assess which consequences are the "best" and should be prioritized? (Select all that apply)',
         help: '<p>Think of an example: distributing a limited resource (such as vaccines, or a year-end bonus) among a group of people.</p><p><b>Greatest total sum:</b> distribute it to generate the greatest total combined benefit, regardless of how it ends up divided.</p><p><b>Extra weight to those worse off:</b> prioritize whoever is more vulnerable, even if that does not maximize the total.</p><p><b>Only the worst case matters:</b> judge the distribution solely by how much it improves the life of whoever is worst off.</p><p><b>Equality matters:</b> care about how evenly it is spread among people, not just the total.</p><p><b>Guaranteed minimum:</b> ensure everyone reaches a basic sufficient level, even if less is left over to optimize the rest.</p><p><b>Highest average:</b> maximize how much each person receives on average, even if the overall total ends up smaller.</p>',
-        noneOption:'None of the above',
+        noneOption:'None of these options describes my view',
         options:[
-          {label:'The greatest total sum of well-being across everyone affected', val:'Classical Utilitarianism'},
-          {label:'The total sum, but giving extra weight to those worst off', val:'Prioritarianism'},
-          {label:'I look only at raising the level of whoever is worst off', val:'Maximin'},
-          {label:'What matters most is the degree of equality in well-being distribution', val:'Egalitarianism'},
+          {label:'The greatest total sum of accumulated well-being', val:'Classical Utilitarianism'},
+          {label:'The total sum, but giving priority weight to the individuals who are worst off', val:'Prioritarianism'},
+          {label:'I judge only by the level of whoever is in the worst possible situation', val:'Maximin'},
+          {label:'What matters most is the degree of equality in the distribution', val:'Egalitarianism'},
           {label:'Ensuring everyone reaches a minimum sufficient level of well-being', val:'Sufficientarianism'},
           {label:'The highest average well-being per individual', val:'Average Utilitarianism'}
         ],
@@ -1203,12 +1217,12 @@ const PARTS_EN = [
         nextIfNone:'t_conseq_neg'
       },
 
-      t_conseq_neg:{type:'question', text:'What about the weight of suffering compared to positive well-being?',
+      t_conseq_neg:{type:'question', text:'And what about the weight of suffering compared to pleasure or positive well-being?',
         help: '<p>Think of an example to tell the last two options apart: choosing between (1) preventing a small amount of pain in someone, or (2) generating a huge amount of pure pleasure for many people, with no suffering involved at all.</p><p>Under option <b>C</b>, pleasure still counts normally in this case — since no extreme suffering is at stake, you would weigh the two options normally, and the huge amount of pleasure would likely win. Absolute priority to suffering only kicks in when the suffering at stake is extreme.</p><p>Under option <b>D</b>, pleasure never counts at all, even in this ordinary case. Preventing even a small amount of pain would come before any amount of pleasure, however large, because pleasure simply does not count as a moral reason.</p>',
         options:[
-        {label:'Suffering and pleasure should be weighed symmetrically', next:'t_conseq_result', set:{key:'negChoice', value:'Symmetric'}},
-        {label:'Suffering holds more weight, but can be outweighed by massive well-being', next:'t_conseq_result', set:{key:'negChoice', value:'Weak Priority to Suffering'}},
-        {label:'Suffering has absolute priority: immense pleasure cannot compensate for extreme suffering, but outside those cases pleasure still counts normally', next:'t_conseq_result', set:{key:'negChoice', value:'Absolute Priority'}},
+        {label:'Suffering and pleasure should be weighed symmetrically in the calculation', next:'t_conseq_result', set:{key:'negChoice', value:'Symmetric'}},
+        {label:'Suffering weighs more than pleasure, but can be compensated by large amounts of well-being', next:'t_conseq_result', set:{key:'negChoice', value:'Weak Priority to Suffering'}},
+        {label:'Suffering has absolute priority: no amount of pleasure compensates for extreme suffering, but outside those cases pleasure still counts normally', next:'t_conseq_result', set:{key:'negChoice', value:'Absolute Priority'}},
         {label:'We should focus only on reducing suffering; pleasure on its own has no positive moral value — only reducing suffering should count as a moral reason, always', next:'t_conseq_result', set:{key:'negChoice', value:'Exclusive Focus on Suffering'}},
       ]},
 
@@ -1288,32 +1302,32 @@ const PARTS_EN = [
       c1:{type:'question', text:'In an ideal scenario, do you think people should give strictly impartial weight to all individuals, or is it morally correct and expected to give more consideration to oneself and close ones (like family)?', options:[
         {label:'It is correct to give absolute priority to myself and my own interests', next:'r_c1_ego', set:{key:'circleLevel', value: 1}},
         {label:'It is correct to give more consideration to myself and close ones (like family and friends)', next:'r_c1_tribal', set:{key:'circleLevel', value: 2}},
-        {label:'We should strive for ideal impartiality without personal favoritism', next:'c3'},
+        {label:'We should strive for ideal impartiality and consider the well-being of everyone, without personal favoritism', next:'c3'},
       ]},
-      r_c1_ego:{type:'result', level:1, tag:'', title:'Ethical Egoism', body:['Your moral circle focuses strictly on yourself and your own interests.'], oppose:'Impartial Altruism'},
-      r_c1_tribal:{type:'result', level:2, tag:'', title:'Familial Tribalism', body:['This is a partial stance that emphasizes what is familiar — blood family and friends, for example. Your moral compass rejects radical impartiality, arguing that interpersonal connections carry deep ethical weight and legitimizing prioritizing those in your direct, familial circle.'], oppose:'Impartial Altruism'},
+      r_c1_ego:{type:'result', level:1, tag:'', title:'Moral Egoism', body:['Your moral compass focuses its energies exclusively on the innermost level, legitimizing the strict prioritization of yourself and rejecting direct obligations of impartiality toward others.'], oppose:'Impartial Altruism / Universalism'},
+      r_c1_tribal:{type:'result', level:2, tag:'', title:'Familial Tribalism', body:['This is a partial stance that emphasizes what is familiar — blood family and friends, for example. Your moral compass rejects radical impartiality, arguing that interpersonal connections carry deep ethical weight and legitimizing prioritizing those in your direct, familial circle.'], oppose:'Impartial Altruism / Universalism'},
 
       c3:{
         type:'multi_select',
-        text:'Which characteristics influence who gets moral priority in your circle? (Select all that apply)',
+        text:'Which of these characteristics influence who should receive priority or moral consideration in your circle? (Select all that apply)',
         noneOption:'None of the above (I consider everyone equally without group restrictions)',
         options:[
-          {label:'Priority to my nation', val:'nationalist'},
-          {label:'Priority to my race', val:'racist'},
-          {label:'Priority to my ethnicity', val:'ethnocentric'},
-          {label:'Priority to my sex', val:'sexist'},
+          {label:'Priority to members of my nation', val:'nationalist'},
+          {label:'Priority to members of my race', val:'racist'},
+          {label:'Priority to members of my ethnicity', val:'ethnocentric'},
+          {label:'Priority to my own sex', val:'sexist'},
           {label:'Priority to normative gender identities', val:'transphobic'},
           {label:'Priority to normative sexual orientations', val:'homophobic'},
-          {label:'Priority to my religion', val:'religious'},
-          {label:'Priority to my political-economic view', val:'political'},
-          {label:'Priority to those with more economic power/class', val:'classist'},
-          {label:'Priority to those without disabilities / with higher intellect', val:'ableist'},
+          {label:'Priority to those who share my faith or religion', val:'religious'},
+          {label:'Priority to those who share my political-economic view', val:'political'},
+          {label:'Priority to those with greater economic power or higher social class', val:'classist'},
+          {label:'Priority to people without disabilities or with greater intellectual capacity', val:'ableist'},
           {label:'Priority to specific body or aesthetic standards', val:'lookist'},
           {label:'Priority to a specific age group', val:'ageist'},
-          {label:'Priority to a specific body size/weight', val:'sizeist'},
-          {label:'Priority to speakers of a certain language/accent', val:'linguist'},
-          {label:'Priority to organic beings over other substrates', val:'substratist'},
-          {label:'Priority exclusive to humans over other animals', val:'anthropocentric'},
+          {label:'Priority to a specific body size or weight', val:'sizeist'},
+          {label:'Priority to those who speak a certain language or with a certain accent', val:'linguicist'},
+          {label:'Priority to organic beings over other forms of existence', val:'substratist'},
+          {label:'Exclusive or almost exclusive priority to human beings over other animals', val:'anthropocentric'},
         ],
         nextIfNone:'c4',
         nextIfSelected:'r_parcialismo_multi'
@@ -1326,18 +1340,18 @@ const PARTS_EN = [
           const biases = a.c3_selections || [];
           let comboStr = biases.join(', ');
           if(biases.length > 1) comboStr = biases.slice(0, -1).join(', ') + ' and ' + biases[biases.length - 1];
-          const title = 'Extended tribalism (' + comboStr.charAt(0).toUpperCase() + comboStr.slice(1) + ')';
+          const title = 'Extended Tribalism (' + comboStr.charAt(0).toUpperCase() + comboStr.slice(1) + ')';
           
           return {
             title: title,
             level: 3,
             body: [
-              'Your ethics establishes boundaries of moral priority or exclusion based on membership in specific social groups.'
+              'Your ethics sets boundaries of moral priority or exclusion based on membership in specific social groups and identities. Identity affiliation works as a strong filter for empathy and for the consideration of duties.'
             ],
             oppose: 'Moral Impartialism / Universalism / Full Sentientism.',
             accordion: [
-              { title: 'Understand your Moral Partialism structure', text: 'By adopting this stance, your ethics operate through restrictive social group circles, arguing it is legitimate to prioritize those who share our identity.' },
-              { title: 'Why do philosophers argue the moral circle MUST be expanded?', text: 'Impartialist ethical philosophy argues that the moral circle should be expanded for reasons of logical coherence and impartiality.' }
+              { title: 'Understand your Moral Partialism structure', text: 'By adopting this stance of Extended Tribalism, your ethics operates through concentric, restrictive social group circles. You argue, implicitly or explicitly, that it is perfectly legitimate, or even obligatory, to prioritize and defend first the well-being of those who share identity traits and alignments similar to yours, creating a moral gradation based on similarity rather than on universal principles applicable to everyone who suffers.' },
+              { title: 'Why do many philosophers argue that the moral circle should be expanded?', text: 'For essential reasons of logical coherence and ethical universality. Philosophers argue that the moral circle should be actively expanded because logical consistency, impartiality, and universality require us to treat fundamentally similar cases (such as the mere capacity to suffer consciously) in similar ways. This prevents arbitrary prejudices, whether biological, geographical, or cultural, from limiting our empathy, creating a solid, intersubjective moral foundation that strongly boosts peaceful global cooperation.' }
             ]
           };
         }
@@ -1346,7 +1360,7 @@ const PARTS_EN = [
       c4:{
         type:'multi_select',
         text:'Which of these beings, groups or entities receive direct moral consideration from you? (Select all that apply)',
-        help: '<p>Check the first option if you think we should value and not harm every individual of the human species. Check the second if you think we should value all animals capable of sentience — the two cannot be checked together, since the second option already includes all humans, who are also sentient animals. Checking this second option opens two extra questions about whether intelligence changes the weight of suffering, and whether the future matters as much as the present.</p><p>Check the third option if you consider all organic life, including plants and other living things, even those without a nervous system or sentience.</p><p>Check the fourth option if you think we should conserve ecosystems, species and biodiversity because there is something special in keeping them the way they are — this option treats nature as a system, not as individuals.</p><p>For example: does a mosquito feel pain? If you think so, it falls under "sentient animals". An ancient forest, even without "feeling" anything, might still matter morally as a whole — that is what the "ecosystems" option tries to capture.</p>',
+        help: '<p>Check the first option if you think we should value and not harm every individual of the human species. Check the second if you think we should value all animals capable of sentience — the two cannot be checked together, since the second option already includes all humans, who are also sentient animals. Checking this second option opens two extra questions about whether intelligence changes the weight of suffering, and whether the future matters as much as the present.</p><p>Check the third option if you think artificial intelligences and robots capable of having experiences, if any exist, also deserve consideration.</p><p>Check the fourth option if you consider all organic life, including plants and other living things, even those without a nervous system or sentience.</p><p>Check the fifth option if you think we should conserve ecosystems, species and biodiversity because there is something special in keeping them the way they are — this option treats nature as a system, not as individuals.</p><p>For example: does a mosquito feel pain? If you think so, it falls under "sentient animals". An ancient forest, even without "feeling" anything, might still matter morally as a whole — that is what the "ecosystems" option tries to capture.</p>',
         noneOption:'None of these',
         options:[
           {label:'All human beings', val:'Humans'},
@@ -1362,7 +1376,7 @@ const PARTS_EN = [
         nextIfNone:'r_c4_multi'
       },
 
-      c4_gradualism:{type:'question', text:'Within the group of sentient beings, should cognitive complexity change the weight given to suffering?', options:[
+      c4_gradualism:{type:'question', text:'Within the group of sentient beings, should intelligence or cognitive complexity change the weight given to suffering?', options:[
         {label:'Yes — pain in beings with greater cognitive capacity matters more', next:'c4_temporal', set:{key:'circleGradual', value:'gradualist'}},
         {label:'No — similar interests and pains matter equally, regardless of how intelligent the being is', next:'c4_temporal', set:{key:'circleGradual', value:'nongradualist'}},
       ]},
@@ -1398,7 +1412,7 @@ const PARTS_EN = [
              if (hasDig) {
                if (grad === 'gradualist' && temp === 'temporalist') {
                   title = 'Partial Sentientism (Gradualist Temporalist)';
-                  desc = 'Your moral consideration extends to all beings capable of suffering or well-being, biological or digital, but with two restrictions: beings with greater cognitive capacity receive more moral weight, and the well-being of those alive today outweighs that of sentient beings who will only exist in the future.' + ecoNote;
+                  desc = 'Your moral consideration extends to all beings capable of suffering or well-being, biological or digital, but with two restrictions: beings with greater cognitive capacity receive more moral weight than others, and the well-being of those alive today outweighs that of sentient beings who will only exist in the future.' + ecoNote;
                } else if (grad === 'gradualist' && temp === 'atemporal') {
                   title = 'Partial Sentientism (Gradualist Atemporal)';
                   desc = 'Your moral consideration extends to all beings capable of suffering or well-being, biological or digital, weighting suffering by each being\'s cognitive complexity — but unlike a purely present-biased view, sentient beings in the distant future deserve, for you, the same moral weight as those today.' + ecoNote;
@@ -1407,13 +1421,13 @@ const PARTS_EN = [
                   desc = 'Your moral consideration treats similar interests equally, regardless of a being\'s intelligence or species — biological and digital beings receive the same weight when their interests are equivalent. However, you prioritize the well-being of those alive today over that of sentient beings who will only exist in the future.' + ecoNote;
                } else {
                   title = 'Full Sentientism' + ecoSuffix;
-                  desc = 'As far as we know, this is the most expansive scope of experience-based moral consideration: full sentientism. On this view, what matters ethically is not race, nation, sex, or even a being\'s biological substrate, but purely the fact that it has the subjective capacity to suffer and experience well-being. Similar interests, such as the desire to avoid pain, receive the same moral weight, rejecting the idea that greater intelligence or belonging to a particular species makes an individual\'s suffering more important. This consideration also extends through time: sentient beings who will exist in the distant future deserve the same moral consideration as those who exist in the present.' + ecoNote;
+                  desc = 'As far as we know, this is the most expansive scope of experience-based moral consideration: full sentientism. On this view, what matters ethically is not race, nation, sex, or even a being\'s biological substrate, but purely the fact that they have the subjective capacity to suffer and experience well-being. Similar interests, such as the desire to avoid pain, receive the same moral weight, rejecting the idea that greater intelligence or belonging to a particular species makes an individual\'s suffering more important. This consideration also extends through time: sentient beings who will exist in the distant future deserve the same moral consideration as those who exist in the present.' + ecoNote;
                }
              } else {
                const carbonNote = ' Your view draws the boundary of your empathy at organic biology, without recognizing (for now) the possibility of minds worthy of consideration in digital substrates.';
                if (grad === 'gradualist' && temp === 'temporalist') {
                   title = 'Partial Sentientism (Carbon-Based Gradualist Temporalist)';
-                  desc = 'Your moral consideration extends to all sentient animals, but with two restrictions: beings with greater cognitive capacity receive more moral weight, and the well-being of those alive today outweighs that of sentient beings who will only exist in the future.' + carbonNote + ecoNote;
+                  desc = 'Your moral consideration extends to all sentient animals, but with two restrictions: beings with greater cognitive capacity receive more moral weight than others, and the well-being of those alive today outweighs that of sentient beings who will only exist in the future.' + carbonNote + ecoNote;
                } else if (grad === 'gradualist' && temp === 'atemporal') {
                   title = 'Partial Sentientism (Carbon-Based Gradualist Atemporal)';
                   desc = 'Your moral consideration extends to all sentient animals, weighting suffering by each being\'s cognitive complexity — but unlike a purely present-biased view, sentient animals in the distant future deserve, for you, the same moral weight as those today.' + carbonNote + ecoNote;
@@ -1443,12 +1457,12 @@ const PARTS_EN = [
              level = 4;
           } else if (hasHum) {
              title = 'Exclusive Anthropocentrism';
-             level = 3;
+             level = 4;
              desc = 'Your core ethical consideration is restricted to the human species. Other animals and the environment are viewed primarily through an instrumental lens, receiving at most indirect consideration derived from the interest they hold for human societies.';
           } else if (sels.length === 0) {
              title = 'No Direct Moral Consideration Assigned';
              level = 2;
-             desc = 'You did not assign direct moral consideration to any of the listed categories. This might reflect skepticism about the very idea of "moral consideration", or simply that no option captured your view well — it may be worth revisiting this question.';
+             desc = 'You did not assign direct moral consideration to any of the listed categories. This might reflect skepticism about the very idea of "moral consideration", or simply that no option captured your view well — it may be worth revisiting this question calmly.';
           } else {
              title = 'Atypical Moral Pluralism';
              level = 4;
@@ -1477,24 +1491,25 @@ const PARTS_EN = [
   {
     key:'meta', label:'Part 3 · Metaethical Foundations', root:'m1',
     nodes:{
-      m1:{type:'question', text:'Are there objective moral facts that are true regardless of what anyone believes?',
-        help: '<p>Think about the statement "torturing an innocent person for fun is wrong", and four ways of viewing it:</p><p><b>Yes:</b> this statement is true no matter what anyone thinks — like "the Earth orbits the Sun". Even if everyone disagreed, it would still be true.</p><p><b>No, but relative to a framework:</b> the statement can be true or false, but only within a specific standard — like saying a joke is funny. There is no universal standard, but it still makes sense to talk about "right" and "wrong" within each framework.</p><p><b>No, it is not even true or false:</b> the statement does not describe any fact at all — saying it would be more like making a disgusted face or booing at something. It expresses a reaction, not a claim that could be true or false.</p><p><b>Refusing the question:</b> maybe the question itself is poorly framed — like asking whether chess is "true". You can accept moral practice as it already works, without needing to choose between these alternatives.</p>',
+      m1:{type:'question', text:'Are there objective moral facts that would be true regardless of what any person or culture believes?',
+        help: '<p>Think about the statement "torturing an innocent person for fun is wrong", and five ways of viewing it:</p><p><b>Yes:</b> this statement is true no matter what anyone thinks — like "the Earth orbits the Sun". Even if everyone disagreed, it would still be true.</p><p><b>No, but relative to a framework:</b> the statement can be true or false, but only within a specific standard — like saying a joke is funny. There is no universal standard, but it still makes sense to talk about "right" and "wrong" within each framework.</p><p><b>No, it is not even true or false:</b> the statement does not describe any fact at all — saying it would be more like making a disgusted face or booing at something. It expresses a reaction, not a claim that could be true or false.</p><p><b>Refusing the question:</b> maybe the question itself is poorly framed — like asking whether chess is "true". You can accept moral practice as it already works, without needing to choose between these alternatives.</p><p><b>No, they are all false:</b> the statement tries to describe a fact, just like "the Earth orbits the Sun", but there is no moral fact for it to describe. So it is false, and saying that torture is morally right would be false too.</p>',
         options:[
         {label:'Yes', next:'m2'},
-        {label:'No, but moral claims can be true/false within a framework', next:'m3'},
+        {label:'No, but moral claims can still be true or false within some framework', next:'m3'},
         {label:'No, moral claims aren\'t even true or false — they just express attitudes', next:'m_noncog'},
-        {label:'I would rather refuse this question — it rests on assumptions I do not need to accept', next:'r_quietismo'}
+        {label:'I would rather refuse this question — it rests on assumptions I do not need to accept', next:'r_quietismo'},
+        {label:'No: moral claims try to describe objective facts, but they are all false, because those facts do not exist', next:'r_error', linkMoves:[{radix:4, value:1}, {radix:2, value:1}]}
       ]},
-      m2:{type:'question', text:'Can these objective moral facts be reduced to natural facts (physics, biology) or are they of their own irreducible dimension (sui generis)?',
+      m2:{type:'question', text:'Can these objective moral facts be reduced to natural facts (physical, biological, such as empirical well-being), or do they belong to a dimension of their own, irreducible (sui generis)?',
         help: '<p>Think of an example outside of morality: the color red. Is it just a set of physical properties (a certain wavelength of light), or is it something more that physics alone does not capture?</p><p>One possible answer: moral facts are, at bottom, natural facts — such as well-being, pain, or flourishing — that science could, in principle, investigate, the same way it investigates any other phenomenon.</p><p>The other possible answer: moral facts exist, but are a completely different kind of fact — not physical or biological, even though they may somehow depend on them, something similar to mathematics.</p><p>Think of it this way: physics is an empirical science (based on experiments and observations), while mathematics is a formal science (based on axioms and logical deductions). In the same way, a moral fact might be known not through empirical observation, but through rational reflection and logical deduction — more like a mathematical truth than a physical law.</p>',
         options:[
-        {label:'They can be reduced to natural, empirical facts', next:'m2_epi', set:{key:'m_ontologia', value:'Naturalist'}},
-        {label:'They are irreducible facts of their own dimension (sui generis)', next:'m2_epi', set:{key:'m_ontologia', value:'Non-Naturalist'}}
+        {label:'They can be reduced to natural facts that can be fully investigated', next:'m2_epi', set:{key:'m_ontologia', value:'Naturalist'}},
+        {label:'They are not physical or natural, but facts of a dimension of their own (sui generis)', next:'m2_epi', set:{key:'m_ontologia', value:'Non-Naturalist'}}
       ]},
-      m2_epi:{type:'question', text:'Being objective, how can we discover these moral facts or determine the right criteria?',
+      m2_epi:{type:'question', text:'Since they are objective, how can we discover which moral facts are correct, or the fundamental criterion for morality?',
         help: '<p>Think about the difference between <b>discovering</b> and <b>constructing</b> something. Discovering a moral truth would be like a scientist discovering a law of nature by observing the world. Constructing a moral truth would be more like a group of people designing the fair rules of a game, asking what everyone would accept as reasonable.</p><p>One possible answer: we discover moral facts by investigating the world empirically or through intuition, the same way science discovers other facts.</p><p>The other possible answer: we arrive at the correct rules by evaluating what rational, impartial people would agree on under certain conditions.</p>',
         options:[
-        {label:'By investigating the world empirically or intuitively', next:'r_realismo_m2'},
+        {label:'By investigating the truths of the world empirically or intuitively', next:'r_realismo_m2'},
         {label:'By evaluating what perfectly rational agents would decide under ideal conditions', next:'t_contract'}
       ]},
 
@@ -1531,9 +1546,9 @@ const PARTS_EN = [
           const sels = a.t_contract_selections || [];
           if(sels.length === 0){
             return {
-              title:'Moral Realism',
-              meta: [{ label: 'Subcurrent', value: 'Contractualist Constructivism' }],
-              body:['You use rationality as a criterion for discovering the correct moral rules, even without identifying with any specific social-contract formulation listed.']
+              title:'Constructivism',
+              meta: [{ label: 'Subcurrent', value: 'Contractualist' }],
+              body:['You use rationality as a criterion for arriving at the correct moral rules, constructed from what rational people would accept, even without identifying with any specific social-contract formulation listed.']
             };
           }
           const descMap = {
@@ -1542,10 +1557,10 @@ const PARTS_EN = [
             'Scanlonian': 'a rule is only valid if no one, acting in good faith, could reasonably reject it',
             'Extended': 'that veil of ignorance should also hide the species we belong to — so speciesism would fail the impartiality test, since in practice it is only defended because we already know we are human, that we will not be its victims, and that we will reap its benefits'
           };
-          const body = 'You use rationality as a criterion for discovering the correct moral rules. In your view: ' + sels.map(s => descMap[s]).join('; and ') + '.';
+          const body = 'You use rationality as a criterion for arriving at the correct moral rules: they are constructed from what rational people would accept, not discovered as independent facts. In your view: ' + sels.map(s => descMap[s]).join('; and ') + '.';
           return {
-            title: 'Moral Realism',
-            meta: [{ label: 'Subcurrent', value: 'Contractualist Constructivism (' + sels.join(' + ') + ')' }],
+            title: 'Constructivism',
+            meta: [{ label: 'Subcurrent', value: 'Contractualist (' + sels.join(' + ') + ')' }],
             body: [body]
           };
         }
@@ -1554,40 +1569,40 @@ const PARTS_EN = [
       m3:{type:'question', text:'If morality is relative to a framework, what is the nature of that framework?',
         help: '<p>Think about the difference between two situations: saying "spicy food is good" (which can be true for one person and false for another, without either being "wrong") and saying "a square circle exists" (which is simply false, always, for everyone).</p><p>One possible answer: moral statements can be true, but only relative to a specific culture or person — like the taste for spicy food.</p><p>The other possible answer: moral statements try to describe something universal, but all of them are simply false, because that "something" does not exist — like the square circle.</p>',
         options:[
-        {label:'Truth depends on the norms of the culture stating it', next:'r_mrelat'},
-        {label:'Every moral claim aims at objectivity but all are false (facts don\'t exist)', next:'r_error'}
+        {label:'The truth of a moral claim depends on the norms of the culture that makes it', next:'r_mrelat'},
+        {label:'Every moral claim tries to be objective, but they are all false, because those facts do not exist in the world', next:'r_error'}
       ]},
-      r_mrelat:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Metaethical Relativism / Subjectivism'}], body:['Moral judgments are true or false only relative to specific cultural or personal matrices.']},
-      r_error:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Error Theory (Moral Skepticism)'}], body:['Moral language presumes objective facts that simply do not exist in the universe.']},
+      r_mrelat:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Metaethical Relativism / Subjectivism'}], body:['There is no superior, universal moral truth. Moral judgments are only true or false in relation to a specific cultural or personal framework, and there is no point of view outside these frameworks from which to compare them or judge which one is right.']},
+      r_error:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Error Theory (Moral Skepticism)'}], body:['Your view reflects a deep moral skepticism. Every moral claim (such as "this is wrong") presupposes the existence of objective moral facts in the universe, but those facts simply do not exist. For this reason, every moral judgment ever made is, strictly speaking, false, not because our reason fails to find such facts, but because there is nothing of the kind to be found.']},
 
-      m_noncog:{type:'question', text:'If morality doesn\'t deal with truth/falsity, what are we doing?', options:[
-        {label:'Expressing emotions (like an affective "Boo!")', next:'r_emotivismo'},
-        {label:'Giving universalizable commands ("Don\'t do this!")', next:'r_prescritivismo'},
-        {label:'Expressing attitudes, but acting "as if" there are facts', next:'r_quaserealismo'}
+      m_noncog:{type:'question', text:'If morality does not deal with truths and falsehoods, what are we doing when we judge something to be morally wrong?', options:[
+        {label:'We are expressing emotions (like an affective "Boo!")', next:'r_emotivismo'},
+        {label:'We are giving universalizable commands (like a "Don\'t do this!")', next:'r_prescritivismo'},
+        {label:'We express attitudes, but act and speak as if there were objectivity and logical rigor in it', next:'r_quaserealismo'}
       ]},
-      r_emotivismo:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Emotivism (Non-Cognitivism)'}], body:['Moral claims express pure emotions and affective reactions.']},
-      r_prescritivismo:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Prescriptivism'}], body:['When making a moral judgment, you are prescribing rules as a universal command.']},
-      r_quaserealismo:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Quasi-Realism'}], body:['Morality expresses attitudes but operates with rigor "as if" objective facts exist.']},
+      r_emotivismo:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Emotivism (Non-Cognitivism)'}], body:['Moral claims do not describe facts: they express emotions and affective reactions. Saying "killing is wrong" is, in essence, equivalent to exclaiming "killing, boo!": an expression of disapproval, not a sentence that can be true or false.']},
+      r_prescritivismo:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Prescriptivism'}], body:['When you make a moral judgment, you are not describing a fact about the world, but prescribing a universalizable rule: a command in disguise. Saying "killing is wrong" is, in practice, equivalent to ordering "do not kill, and no one should kill, in these same circumstances".']},
+      r_quaserealismo:{type:'result', tag:'Metaethics', title:'Moral Anti-Realism', meta:[{label:'Subcurrent', value:'Quasi-Realism'}], body:['Morality arises from human attitudes and affective reactions, not from facts external to the world. But, throughout history, moral debate has structured these attitudes with so much logical rigor, coherence, and universality that our ethical practice has come to operate "as if" objective moral facts really existed, even without our needing to posit metaphysical entities for this.']},
       r_quietismo:{type:'result', tag:'Metaethics', title:'Metaethical Quietism', body:['The philosopher Ludwig Wittgenstein is often pointed to as a reference for this stance — a "quietist", or a "relaxed" realist, standing apart from the more "heterodox" camps in metaethics. The central idea is that traditional metaethics, by asking whether moral facts are "mind-independent" (realism) or "mere feelings and inventions" (anti-realism), is asking a poorly framed question — a philosophical problem that does not need to, and perhaps cannot, be resolved that way. As a quietist, you accept moral practice as it already functions within ordinary human language and life, without searching behind it for deep metaphysical foundations that would justify or invalidate it "from the outside".']}
     }
   },
   {
     key:'openness', label:'Part 4 · Moral and Intellectual Openness', root:'o1',
     nodes:{
-      o1:{type:'question', text:'When you find strong arguments conflicting with your moral belief, how willing are you to change your mind?', options:[
-        {label:'Very willing — better reasons mean I should revise', next:'o2', set:{key:'o1Score', value:3}},
-        {label:'Moderately willing — but I require a lot of evidence', next:'o2', set:{key:'o2Score', value:2}},
-        {label:'Not very willing — my convictions stand firm', next:'o2', set:{key:'o1Score', value:1}}
+      o1:{type:'question', text:'When you come across strong arguments and new evidence that conflict with one of your moral beliefs, how willing are you to change your mind?', options:[
+        {label:'Very willing — if the reasons are better, I should revise my position', next:'o2', set:{key:'o1Score', value:3}},
+        {label:'Moderately willing — I take them into consideration, but I require a lot of evidence to change', next:'o2', set:{key:'o1Score', value:2}},
+        {label:'Not very willing — my moral convictions usually stand firm', next:'o2', set:{key:'o1Score', value:1}}
       ]},
-      o2:{type:'question', text:'Which attitude best describes your skepticism towards innovative ideas vs trust in established ideas?', options:[
-        {label:'Balanced — I question both novel and established ideas, accepting good logic', next:'o3', set:{key:'o2Score', value:3}},
-        {label:'Strong skepticism toward novelties — I maintain very low trust in innovation until absolutely certain', next:'o3', set:{key:'o2Score', value:2}},
-        {label:'Deep trust in traditions — the intuitions that guided society are the best compass', next:'o3', set:{key:'o2Score', value:1}}
+      o2:{type:'question', text:'Which attitude best describes your level of skepticism toward innovative ideas, or of trust in established ideas?', options:[
+        {label:'Balanced skepticism — I question both what is new and what is established, accepting either on the strength of its logic', next:'o3', set:{key:'o2Score', value:3}},
+        {label:'Strong skepticism toward novelties — I keep very low trust in moral innovation until I am absolutely certain', next:'o3', set:{key:'o2Score', value:2}},
+        {label:'Deep trust in traditions — the ideas and intuitions that have always guided society are the best compass', next:'o3', set:{key:'o2Score', value:1}}
       ]},
-      o3:{type:'question', text:'Evaluating a complex controversy, what is your stance?', options:[
-        {label:'Systematic critical thinking — seeking the strongest opposing argument', next:'r_openness', set:{key:'o3Score', value:3}},
-        {label:'Practical balance — verifying, but not diving intensely into logic', next:'r_openness', set:{key:'o3Score', value:2}},
-        {label:'Intuition first — trusting what feels right', next:'r_openness', set:{key:'o3Score', value:1}}
+      o3:{type:'question', text:'When evaluating a complex ethical controversy, what is your practical stance?', options:[
+        {label:'Systematic critical thinking — I look for the best version of the opposing argument', next:'r_openness', set:{key:'o3Score', value:3}},
+        {label:'Practical balance — I check things, but do not dive deeply into the logic', next:'r_openness', set:{key:'o3Score', value:2}},
+        {label:'Intuition first — I trust what seems morally right at first sight', next:'r_openness', set:{key:'o3Score', value:1}}
       ]},
       r_openness:{type:'dynamicResult', tag:'Intellectual Openness', render: function(a){
         const score = (a.o1Score || 3) + (a.o2Score || 3) + (a.o3Score || 3);
@@ -1599,21 +1614,21 @@ const PARTS_EN = [
           return {
             title:'High Openness and Ethical Flexibility',
             body:[
-              'You show a high level of critical thinking and willingness to reevaluate beliefs when presented with strong evidence.'
+              'You show a high level of critical thinking and a genuine willingness to question your own most deeply held beliefs when faced with good counterarguments or solid evidence. Your moral compass values logical consistency above the simple comfort of keeping unexamined traditions and intuitions.'
             ]
           };
         } else if(res === 'moderada'){
           return {
             title:'Moderate Openness',
             body:[
-              'You demonstrate flexibility, but require new evidence and arguments to be exceptionally strong.'
+              'You show intellectual flexibility, but take a cautious stance: to actually change an established moral belief, you require the new arguments or evidence presented to be exceptionally strong and consistent, which works as a prudent barrier against hasty changes.'
             ]
           };
         } else {
           return {
             title:'Conservative Stance / Low Openness',
             body:[
-              'You demonstrate a strong trust in intuitions, established moral conventions, and the stability of beliefs.'
+              'Your approach to moral deliberation is dominated by strong trust in established intuitions and conventions, giving great weight to traditional wisdom and to norms tested by time. You tend to preserve these inherited foundations, keeping a defensive stance toward skepticism or toward rapid, poorly grounded ethical changes.'
             ]
           };
         }
@@ -1635,8 +1650,13 @@ let stepsInPart = 0;
 let currentPartMoves = [];
 const ESTIMATED_STEPS_PER_PART = { theory: 4, circle: 4, meta: 4, openness: 3 };
 
+// An option with "linkMoves" was added after links were already in circulation. It is
+// written in the link as an older path to the same result and is not counted here:
+// counting it would change how every older link is read.
 function radixForNode(node){
-  return (node.type === 'multi_select' || node.type === 'multi_bias') ? Math.pow(2, node.options.length) : node.options.length;
+  return (node.type === 'multi_select' || node.type === 'multi_bias')
+    ? Math.pow(2, node.options.length)
+    : node.options.filter(o => !o.linkMoves).length;
 }
 
 function applySingleChoice(baseAnswers, node, idx){
@@ -1681,12 +1701,14 @@ function decodePartFromIndex(partsData, partIdx, indexBigInt){
   while(guard++ < 50){
     const node = partsData[partIdx].nodes[nodeId2];
     if(node.type === 'result' || node.type === 'dynamicResult'){
+      if(idx !== 0n) throw new Error('bad link'); // leftover digits: not a path this test can produce
       return node.type === 'dynamicResult' ? node.render(answers2) : node;
     }
     const radix = BigInt(radixForNode(node));
     const value = Number(idx % radix);
     idx = idx / radix;
     if(node.type === 'multi_select' || node.type === 'multi_bias'){
+      if(!isPossibleSelection(node, value)) throw new Error('bad link');
       const applied = applyMultiChoice(answers2, nodeId2, node, value);
       answers2 = applied.answers;
       nodeId2 = applied.nextNodeId;
@@ -1696,7 +1718,15 @@ function decodePartFromIndex(partsData, partIdx, indexBigInt){
       nodeId2 = applied.nextNodeId;
     }
   }
-  return null;
+  throw new Error('bad link');
+}
+
+// Same limits the question screen applies: something must be chosen (or the
+// "none" option must exist) and mutually exclusive options cannot be together.
+function isPossibleSelection(node, bitmask){
+  if(bitmask === 0) return !!node.noneOption;
+  return !(node.exclusiveGroups || []).some(g =>
+    g.vals.filter(v => (bitmask >> node.options.findIndex(o => o.val === v)) & 1).length > 1);
 }
 
 function bigIntToBase36(n){
@@ -1788,7 +1818,7 @@ const RESULT_CODE_LIST = [
   ['ec','Ética do Cuidado','Ethics of Care'],
   ['eeu','Egoísmo Ético Universal','Universal Ethical Egoism'],
   ['eei','Egoísmo Ético Individual','Individual Ethical Egoism'],
-  ['em','Egoísmo Moral','Ethical Egoism'],
+  ['em','Egoísmo Moral','Moral Egoism'],
   ['pit','Tribalismo Familiar','Familial Tribalism'],
   ['sgt','Sencientismo Parcial (Gradualista Temporalista)','Partial Sentientism (Gradualist Temporalist)'],
   ['sga','Sencientismo Parcial (Gradualista Atemporal)','Partial Sentientism (Gradualist Atemporal)'],
@@ -1809,6 +1839,7 @@ const RESULT_CODE_LIST = [
   ['pma','Pluralismo Moral Atípico','Atypical Moral Pluralism'],
   ['ncm','Nenhuma Consideração Moral Direta Atribuída','No Direct Moral Consideration Assigned'],
   ['rm','Realismo Moral','Moral Realism'],
+  ['con','Construtivismo','Constructivism'],
   ['arm','Anti-Realismo Moral','Moral Anti-Realism'],
   ['qm','Quietismo Metaético','Metaethical Quietism'],
   ['aaf','Alta Abertura e Flexibilidade Ética','High Openness and Ethical Flexibility'],
@@ -1824,6 +1855,32 @@ RESULT_CODE_LIST.forEach(([code, pt, en]) => {
   RESULT_CODE_MAP[en] = code;
   RESULT_LABEL_MAP[code] = { pt, en };
 });
+
+// Codes used only by older links: kept so those links still show the right name.
+[
+  ['nce','Não-cognitivismo / Expressivismo','Non-Cognitivism'],
+  ['cch','Construtivismo Contratualista (Hobbesiano)','Contractualist Constructivism (Hobbesian)'],
+  ['ccr','Construtivismo Contratualista (Rawlsiano)','Contractualist Constructivism (Rawlsian)'],
+  ['cce','Construtivismo Contratualista (Escanloniano)','Contractualist Constructivism (Scanlonian)'],
+  ['ccx','Construtivismo Contratualista (Estendido)','Contractualist Constructivism (Extended)'],
+  ['rsm','Relativismo / Subjetivismo Metaético','Metaethical Relativism / Subjectivism'],
+  ['tec','Teoria do Erro (Ceticismo Moral)','Error Theory (Moral Skepticism)'],
+  ['emo','Emotivismo (Não-Cognitivismo)','Emotivism (Non-Cognitivism)'],
+  ['pre','Prescritivismo','Prescriptivism'],
+  ['qr','Quase-Realismo','Quasi-Realism'],
+  ['rmn','Realismo Moral Naturalista','Naturalist Moral Realism'],
+  ['rmnn','Realismo Moral Não-Naturalista','Non-Naturalist Moral Realism'],
+].forEach(([code, pt, en]) => { RESULT_LABEL_MAP[code] = { pt, en }; });
+
+// Older links stored contractualism under "Moral Realism"; it is now "Constructivism".
+function updateOldItem(it){
+  const old = /^(Construtivismo Contratualista|Contractualist Constructivism)/;
+  if(it.code !== 'rm' || !it.meta || !it.meta.some(x => old.test(x.value))) return it;
+  return { ...it, code: 'con', meta: it.meta.map(x => ({
+    label: x.label,
+    value: x.value.replace('Construtivismo Contratualista', 'Contratualista').replace('Contractualist Constructivism', 'Contractualist')
+  })) };
+}
 
 function shortCode(title){
   const full = slugify(title);
@@ -1884,8 +1941,8 @@ async function decompressFromBase64Url(b64){
   const bytes = base64UrlToBytes(b64);
   const ds = new DecompressionStream('gzip');
   const writer = ds.writable.getWriter();
-  writer.write(bytes);
-  writer.close();
+  writer.write(bytes).catch(() => {}); // a corrupted link is reported by the read below
+  writer.close().catch(() => {});
   const buffer = await new Response(ds.readable).arrayBuffer();
   return new TextDecoder().decode(buffer);
 }
@@ -1938,7 +1995,17 @@ window.copyShareLink = function(){
   }
 };
 
+// Keeps the page language, tab title and description in step with the chosen language.
+function applyPageLanguage(){
+  const ui = getUI();
+  document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+  document.title = ui.pageTitle;
+  const desc = document.querySelector('meta[name="description"]');
+  if(desc) desc.setAttribute('content', ui.pageDescription);
+}
+
 function init(){
+  applyPageLanguage();
   const app = document.getElementById('app');
   app.innerHTML = '';
   
@@ -2003,6 +2070,16 @@ function render(){
   if(state === 'final') return renderFinal(main);
 }
 
+// Every screen replaces the previous one, which would drop keyboard and screen
+// reader users back at the top of the page. Move them to the new heading instead.
+function renderAndFocus(){
+  render();
+  const heading = document.querySelector('#main-content h1, #main-content h2');
+  if(!heading) return;
+  heading.setAttribute('tabindex', '-1');
+  heading.focus({ preventScroll: true });
+}
+
 function renderSharedItems(container, ui, items){
   const cards = items.map((it, i) => {
     let label = it.title;
@@ -2041,55 +2118,62 @@ function renderSharedItems(container, ui, items){
   `;
 }
 
+function renderSharedError(container, ui){
+  container.innerHTML = `<div class="card-container" style="padding:40px 32px; text-align:center;"><p class="lede">${esc(ui.sharedError)}</p><button class="cta" style="margin-top:16px;" onclick="location.hash=''; startTest();">${esc(ui.ctaStart)}</button></div>`;
+}
+
+// "#n:pt:0-1a-3-q": current format, one number per part holding the choices made.
+function parseIndexedLink(raw){
+  const m = raw.match(/^n:(pt|en):([0-9a-z]+(?:-[0-9a-z]+)*)[^0-9a-z]*$/i);
+  if(!m) throw new Error('bad link');
+  const partsData = m[1].toLowerCase() === 'en' ? PARTS_EN : PARTS_PT;
+  const codes = m[2].split('-');
+  if(codes.length !== partsData.length) throw new Error('bad link');
+  return codes.map((c, i) => {
+    const r = decodePartFromIndex(partsData, i, base36ToBigInt(c));
+    return { title: r.title, desc: (r.body && r.body.length) ? r.body[0] : '', meta: r.meta || null };
+  });
+}
+
+// Older formats: "#rc,em,rm,aaf", "#pt:rc,em,rm,aaf" and "#pt:code|description|meta,...".
+// Codes that no longer exist are still shown by name. The last part has always
+// been one of three codes, which is how a cut link is recognized.
+function parseLegacyLink(raw){
+  const parts = raw.replace(/^(pt|en):/, '').split(',').map(s => s.trim()).filter(Boolean);
+  if(parts.length !== PARTS_PT.length) throw new Error('bad link');
+  const items = parts.map(p => {
+    const segs = p.split('|');
+    if((segs.length !== 1 && segs.length !== 3) || !/^[a-z0-9-]+$/.test(segs[0])) throw new Error('bad link');
+    return {
+      code: segs[0],
+      desc: segs[1] ? decodeURIComponent(segs[1]) : '',
+      meta: segs[2] ? JSON.parse(decodeURIComponent(segs[2])) : null
+    };
+  });
+  if(!['aaf','amo','pcb'].includes(items[items.length - 1].code)) throw new Error('bad link');
+  return items.map(updateOldItem);
+}
+
 function renderShared(container){
   const ui = getUI();
   const raw = (location.hash || '').replace(/^#/, '');
-
-  if(raw.startsWith('n:')){
-    try {
-      const rest = raw.slice(2);
-      const sepIdx = rest.indexOf(':');
-      const lang = rest.slice(0, sepIdx);
-      const idxStr = rest.slice(sepIdx + 1);
-      const partsData = lang === 'en' ? PARTS_EN : PARTS_PT;
-      const codes = idxStr.split('-');
-      const items = codes.map((c, i) => {
-        const r = decodePartFromIndex(partsData, i, base36ToBigInt(c));
-        return { title: r ? r.title : '', desc: (r && r.body && r.body.length) ? r.body[0] : '', meta: r ? (r.meta || null) : null };
-      });
-      renderSharedItems(container, ui, items);
-    } catch(e){
-      container.innerHTML = `<div class="card-container" style="padding:40px 32px; text-align:center;"><p class="lede">${esc(ui.sharedError)}</p><button class="cta" style="margin-top:16px;" onclick="location.hash=''; startTest();">${esc(ui.ctaStart)}</button></div>`;
-    }
-    return;
-  }
 
   if(raw.startsWith('z:')){
     container.innerHTML = `<div class="card-container" style="padding:60px 32px; text-align:center; color:var(--muted);">${esc(ui.sharedLoading)}</div>`;
     const b64 = raw.slice(raw.indexOf(':', 2) + 1);
     decompressFromBase64Url(b64).then(json => {
       const items = JSON.parse(json).map(it => ({ code: it.c, desc: it.d, meta: it.m }));
-      renderSharedItems(container, ui, items);
-    }).catch(() => {
-      container.innerHTML = `<div class="card-container" style="padding:40px 32px; text-align:center;"><p class="lede">${esc(ui.sharedError)}</p><button class="cta" style="margin-top:16px;" onclick="location.hash=''; startTest();">${esc(ui.ctaStart)}</button></div>`;
-    });
+      if(items.length !== PARTS_PT.length || !items.every(it => it.code)) throw new Error('bad link');
+      renderSharedItems(container, ui, items.map(updateOldItem));
+    }).catch(() => renderSharedError(container, ui));
     return;
   }
 
-  const legacyRaw = raw.replace(/^(pt|en):/, '');
-  const parts = legacyRaw.split(',').map(s => s.trim()).filter(Boolean);
-  const items = parts.map(p => {
-    const segs = p.split('|');
-    const code = segs[0] || '';
-    const encDesc = segs[1] || '';
-    const encMeta = segs[2] || '';
-    let desc = '';
-    try { desc = encDesc ? decodeURIComponent(encDesc) : ''; } catch(e){ desc = ''; }
-    let meta = null;
-    try { meta = encMeta ? JSON.parse(decodeURIComponent(encMeta)) : null; } catch(e){ meta = null; }
-    return { code, desc, meta };
-  });
-  renderSharedItems(container, ui, items);
+  try {
+    renderSharedItems(container, ui, raw.startsWith('n:') ? parseIndexedLink(raw) : parseLegacyLink(raw));
+  } catch(e){
+    renderSharedError(container, ui);
+  }
 }
 
 function renderIntro(container){
@@ -2132,8 +2216,9 @@ function renderIntro(container){
 
 function switchLang(){
   currentLang = currentLang === 'en' ? 'pt' : 'en';
-  document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
   init();
+  const btn = document.querySelector('.lang-btn');
+  if(btn) btn.focus();
 }
 
 function startTest(){
@@ -2145,13 +2230,13 @@ function startTest(){
   currentPartMoves = [];
   state = 'question';
   nodeId = getData()[partIndex].root;
-  render();
+  renderAndFocus();
 }
 
 function goBack(){
   if(navHistory.length === 0){
     state = 'intro';
-    render();
+    renderAndFocus();
     return;
   }
   const last = navHistory.pop();
@@ -2161,7 +2246,7 @@ function goBack(){
   state = last.state;
   stepsInPart = last.stepsInPart || 0;
   currentPartMoves = last.currentPartMoves || [];
-  render();
+  renderAndFocus();
 }
 
 function currentPart(){ return getData()[partIndex]; }
@@ -2197,14 +2282,14 @@ function renderQuestion(container){
   if(n.type === 'multi_select' || n.type === 'multi_bias'){
     html += `<ul class="options" id="multi-opts">`;
     n.options.forEach((opt, i) => {
-      html += `<li><button class="opt-btn multi-btn" data-val="${opt.val}"><span class="check-icon"></span>${esc(opt.label)}</button></li>`;
+      html += `<li><button class="opt-btn multi-btn" aria-pressed="false" data-val="${opt.val}"><span class="check-icon" aria-hidden="true"></span>${esc(opt.label)}</button></li>`;
     });
     if(n.noneOption){
-      html += `<li><button class="opt-btn none-btn" style="margin-top:12px; font-weight:500;" data-val="none"><span class="check-icon"></span>${esc(n.noneOption)}</button></li>`;
+      html += `<li><button class="opt-btn none-btn" style="margin-top:12px; font-weight:500;" aria-pressed="false" data-val="none"><span class="check-icon" aria-hidden="true"></span>${esc(n.noneOption)}</button></li>`;
     }
     html += `</ul>`;
-    html += `<div class="error-msg" id="error-msg">${ui.errorSelectRequired}</div>`;
-    html += `<button class="cta" style="margin-top:24px; width:100%;" onclick="submitMultiSelect()">${ui.continuePartPrefix}${partIndex+1} →</button>`;
+    html += `<div class="error-msg" id="error-msg" role="alert">${ui.errorSelectRequired}</div>`;
+    html += `<button class="cta" style="margin-top:24px; width:100%;" onclick="submitMultiSelect()">${ui.continueBtn}</button>`;
   } else {
     html += `<ul class="options">`;
     n.options.forEach((opt, i) => {
@@ -2219,16 +2304,21 @@ function renderQuestion(container){
   if(n.type === 'multi_select' || n.type === 'multi_bias'){
     const btns = container.querySelectorAll('.multi-btn');
     const noneBtn = container.querySelector('.none-btn');
+    // The colour shows sighted people what is checked; aria-pressed says it to screen readers.
+    const mark = (b, on) => {
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
     btns.forEach(b => {
       b.onclick = () => {
-        b.classList.toggle('selected');
-        if(noneBtn) noneBtn.classList.remove('selected');
+        mark(b, !b.classList.contains('selected'));
+        if(noneBtn) mark(noneBtn, false);
       };
     });
     if(noneBtn){
       noneBtn.onclick = () => {
-        btns.forEach(b => b.classList.remove('selected'));
-        noneBtn.classList.add('selected');
+        btns.forEach(b => mark(b, false));
+        mark(noneBtn, true);
       };
     }
   }
@@ -2239,7 +2329,7 @@ window.selectOption = function(idx){
   
   navHistory.push({partIndex, nodeId, answers:{...answers}, state, stepsInPart, currentPartMoves:[...currentPartMoves]});
   
-  currentPartMoves.push({ radix: radixForNode(n), value: idx });
+  currentPartMoves.push(...(n.options[idx].linkMoves || [{ radix: radixForNode(n), value: idx }]));
   const applied = applySingleChoice(answers, n, idx);
   answers = applied.answers;
   nodeId = applied.nextNodeId;
@@ -2251,7 +2341,7 @@ window.selectOption = function(idx){
     state = 'question';
     stepsInPart++;
   }
-  render();
+  renderAndFocus();
 };
 
 window.submitMultiSelect = function(){
@@ -2296,7 +2386,7 @@ window.submitMultiSelect = function(){
     state = 'question';
     stepsInPart++;
   }
-  render();
+  renderAndFocus();
 };
 
 function renderPartResult(container){
@@ -2309,7 +2399,7 @@ function renderPartResult(container){
   let html = `
     <div class="test-progress">
       <div class="test-progress-row">
-        <span>${p.label} — Resultado</span>
+        <span>${p.label} — ${ui.resultWord}</span>
       </div>
       <div class="test-progress-track">
         <div class="test-progress-fill" style="width: ${((partIndex+1) / getData().length) * 100}%"></div>
@@ -2374,10 +2464,10 @@ window.continuePart = function(){
     stepsInPart = 0;
     currentPartMoves = [];
     nodeId = currentPart().root;
-    render();
+    renderAndFocus();
   } else {
     state = 'final';
-    render();
+    renderAndFocus();
   }
 };
 
@@ -2463,8 +2553,9 @@ function renderFinal(container){
         <p style="font-size:14px; margin:0; color:var(--muted);">${ui.shareText}</p>
         <div class="share-row">
           <input type="text" id="share-link-input" readonly value="${esc(buildShareUrl())}">
-          <button class="lang-btn" id="share-copy-btn" onclick="copyShareLink()">${ui.copyLink}</button>
+          <button class="lang-btn" id="share-copy-btn" aria-describedby="share-warning" onclick="copyShareLink()">${ui.copyLink}</button>
         </div>
+        <p class="share-warning" id="share-warning">${esc(ui.shareWarning)}</p>
       </div>
 
       <div style="text-align:center; margin-top:16px;">
@@ -2472,7 +2563,7 @@ function renderFinal(container){
       </div>
 
       <div class="restart-btn-wrap">
-        <button class="lang-btn" onclick="state='intro'; init()">${ui.restartBtn}</button>
+        <button class="lang-btn" onclick="state='intro'; init(); renderAndFocus()">${ui.restartBtn}</button>
       </div>
 
       <div class="credits-footer">
@@ -2480,7 +2571,7 @@ function renderFinal(container){
         <p style="margin:0 0 16px;">
           <a href="https://biblioverse.org" target="_blank" rel="noopener">biblioverse.org</a> &nbsp;|&nbsp; 
           <a href="https://senciencia.org" target="_blank" rel="noopener">senciencia.org</a> &nbsp;|&nbsp; 
-          <a href="https://vegpedia.org" target="_blank" rel="noopener">vegpedia.org</a>
+          <a href="https://vegpedia.com" target="_blank" rel="noopener">vegpedia.com</a>
         </p>
         <p style="margin:0; font-size:13px; color:var(--ink-dim);">${ui.idealizedBy}</p>
       </div>
