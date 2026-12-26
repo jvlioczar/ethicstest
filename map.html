@@ -121,7 +121,8 @@
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: var(--part-color, var(--ethical-blue));
+    color: var(--ink-dim);
+    color: color-mix(in srgb, var(--part-color, var(--ethical-blue)) 65%, black);
     margin: 0 0 8px;
   }
   section.part h2 {
@@ -301,6 +302,12 @@
   @media (max-width: 600px) {
     header.hero h1 { font-size: 27px; }
     section.part { padding-left: 14px; }
+  }
+  html { scroll-padding-top: 16px; }
+  :focus-visible { outline: 3px solid var(--ethical-blue); outline-offset: 2px; }
+  details.branch > summary:focus-visible { outline-offset: -3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
@@ -497,6 +504,7 @@
           <li><span class="r-title">Rawlsiano</span><span class="r-desc">regras escolhidas por trás de um "véu da ignorância" — imagine decidir as regras da sociedade sem saber, de antemão, qual posição você vai ocupar nela</span></li>
           <li><span class="r-title">Escanloniano</span><span class="r-desc">regras que ninguém, agindo de boa-fé, poderia razoavelmente rejeitar</span></li>
           <li><span class="r-title">Estendido</span><span class="r-desc">esse véu de ignorância também esconde a espécie a que pertencemos (Mark Rowlands)</span></li>
+          <li><span class="r-title">Nenhuma destas opções</span><span class="r-desc">Subcorrente: Contratualista, sem uma formulação específica</span></li>
         </ul>
 
         <h3 class="subgroup">Não, mas relativo a um referencial → Anti-Realismo Moral</h3>
@@ -545,7 +553,7 @@
 
 <footer class="page-footer">
   <div class="footer-btn-row">
-    <button class="cta" onclick="window.close()">← Voltar ao Resultado</button>
+    <button class="cta" onclick="backToTest()">← Voltar ao Resultado</button>
     <a class="secondary-btn" href="index.html">↻ Reiniciar o Teste Ético</a>
   </div>
 </footer>
@@ -733,6 +741,7 @@
           <li><span class="r-title">Rawlsian</span><span class="r-desc">rules chosen behind a "veil of ignorance" — imagine deciding society's rules without knowing beforehand what position you'll occupy in it</span></li>
           <li><span class="r-title">Scanlonian</span><span class="r-desc">rules that no one, acting in good faith, could reasonably reject</span></li>
           <li><span class="r-title">Extended</span><span class="r-desc">that veil of ignorance also hides which species we belong to (Mark Rowlands)</span></li>
+          <li><span class="r-title">None of these options</span><span class="r-desc">Subcurrent: Contractualist, with no specific formulation</span></li>
         </ul>
 
         <h3 class="subgroup">No, but relative to a framework → Moral Anti-Realism</h3>
@@ -780,14 +789,18 @@
 
 <footer class="page-footer">
   <div class="footer-btn-row">
-    <button class="cta" onclick="window.close()">← Back to the Result</button>
+    <button class="cta" onclick="backToTest()">← Back to the Result</button>
     <a class="secondary-btn" href="index.html">↻ Restart the Ethics Test</a>
   </div>
 </footer>
 </div>
 
 <script>
+// The test opens this page with "#pt" or "#en", the language in use there. Section
+// links ("#part-1-en") also say the language.
 function detectMapLang(){
+  const fromLink = location.hash.match(/^#(?:.*-)?(pt|en)$/);
+  if(fromLink) return fromLink[1];
   try {
     const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     for(const l of langs){ if(l && /^pt/i.test(l)) return 'pt'; }
@@ -797,6 +810,12 @@ function detectMapLang(){
 
 let mapLang = detectMapLang();
 
+// A tab opened by the test can close itself; one opened from a search cannot.
+function backToTest(){
+  window.close();
+  setTimeout(() => { location.href = 'index.html'; }, 200);
+}
+
 function applyMapLang(){
   const isEn = mapLang === 'en';
   document.documentElement.lang = isEn ? 'en' : 'pt-BR';
@@ -804,6 +823,9 @@ function applyMapLang(){
   document.getElementById('content-en').style.display = isEn ? '' : 'none';
   document.getElementById('lang-prompt').textContent = isEn ? 'Language / Idioma:' : 'Idioma / Language:';
   document.getElementById('lang-toggle-btn').textContent = isEn ? 'Mudar para Português' : 'Switch to English';
+  document.querySelector('meta[name="description"]').setAttribute('content', isEn
+    ? 'The map of the Moral Outlook Test: the philosophical positions the test can lead to and what each one means, in English and Portuguese.'
+    : 'O mapa do Teste de Visão Moral: as posições filosóficas a que o teste pode levar e o que cada uma significa, em português e inglês.');
   document.title = isEn
     ? 'Test Map | Genealogical Dictionary of the Moral Outlook Test'
     : 'Mapa do Teste | Dicionário Genealógico da Visão Moral';
@@ -815,6 +837,11 @@ function toggleMapLang(){
 }
 
 applyMapLang();
+// The browser looked for the section before the right language was visible.
+if(/^#part-/.test(location.hash)){
+  const section = document.getElementById(location.hash.slice(1));
+  if(section) section.scrollIntoView();
+}
 </script>
 
 </body>

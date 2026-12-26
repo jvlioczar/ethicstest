@@ -21,6 +21,8 @@
     --ethical-yellow: #D97706;
     --ethical-red: #DC2626;
     --ethical-teal: #0D9488;
+    /* darker version of the same yellow, for text */
+    --text-yellow: #92400E;
     
     --bg: #f8f9fa;
     --panel: #ffffff;
@@ -177,7 +179,7 @@
     font-family: var(--sans);
     font-weight: 600;
     font-size: 15px;
-    background: linear-gradient(105deg, var(--ethical-blue), #3b82f6 50%, var(--ethical-red));
+    background: linear-gradient(105deg, var(--ethical-blue), #2563eb 50%, var(--ethical-red));
     color: #ffffff;
     border: none;
     padding: 12px 28px;
@@ -190,7 +192,7 @@
     justify-content: center;
     text-decoration: none;
   }
-  button.cta:hover, a.cta:hover { filter: brightness(1.1); box-shadow: 0 3px 8px rgba(42,82,190,0.25); }
+  button.cta:hover, a.cta:hover { filter: brightness(0.92); box-shadow: 0 3px 8px rgba(42,82,190,0.25); }
   button.cta:active, a.cta:active { transform: translateY(1px); }
 
   .lang-card {
@@ -222,6 +224,7 @@
     font-size: 22px;
     font-weight: 500;
     line-height: 1.4;
+    letter-spacing: normal;
     color: var(--ink);
     margin: 0 0 28px;
   }
@@ -230,8 +233,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     border: 1.5px solid var(--ethical-blue);
     background: var(--panel);
@@ -285,7 +288,7 @@
     left: 16px;
     top: 16px;
     font-weight: 700;
-    color: var(--ethical-yellow);
+    color: var(--text-yellow);
     font-size: 14px;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -328,8 +331,8 @@
     display: block;
   }
   .opt-btn.selected .check-icon {
-    border-color: var(--ethical-yellow);
-    background: var(--ethical-yellow);
+    border-color: var(--text-yellow);
+    background: var(--text-yellow);
     color: #fff;
     animation: checkPop 0.28s cubic-bezier(.34,1.56,.64,1);
   }
@@ -381,8 +384,9 @@
     align-items: center;
     transition: background 0.2s;
   }
+  .accordion-header:focus-visible { outline-offset: -3px; }
   .accordion-header:hover { background: var(--panel-2); }
-  .accordion-header::after { content: '+'; font-size: 18px; font-weight: 500; color: var(--ethical-yellow); }
+  .accordion-header::after { content: '+'; font-size: 18px; font-weight: 500; color: var(--text-yellow); }
   .accordion-item.active .accordion-header::after { content: '−'; }
   .accordion-body { padding: 0 20px 16px; display: none; font-size: 14.5px; color: var(--ink-dim); line-height: 1.65; }
   .accordion-item.active .accordion-body { display: block; }
@@ -399,10 +403,12 @@
   .moral-map-inline h4 { font-size: 16px; font-weight: 600; margin: 0 0 12px; color: var(--ink); }
   .moral-map-svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; overflow: visible; }
   .map-label { font-size: 11px; fill: var(--muted); font-weight: 500; letter-spacing: 0.3px; }
-  .map-you { font-size: 11.5px; fill: var(--ethical-yellow); font-weight: 700; letter-spacing: 0.5px; }
+  .map-you { font-size: 11.5px; fill: var(--text-yellow); font-weight: 700; letter-spacing: 0.5px; }
+
+  .map-caption { margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); }
 
   .result-tag { font-size: 12px; font-weight: 700; color: var(--ethical-blue); text-transform: uppercase; margin: 0 0 8px; }
-  .result-title { font-size: 26px; font-weight: 500; color: var(--ink); margin: 0 0 16px; }
+  .result-title { font-size: 26px; line-height: 1.6; letter-spacing: normal; font-weight: 500; color: var(--ink); margin: 0 0 16px; }
 
   .result-meta {
     display: flex;
@@ -436,7 +442,7 @@
     box-shadow: 0 1px 2px rgba(60,64,67,0.05);
   }
   .summary-card .stage { font-size: 12px; font-weight: 700; color: var(--ethical-blue); margin: 0 0 6px; text-transform: uppercase; }
-  .summary-card h3 { font-size: 20px; font-weight: 500; margin: 0 0 8px; color: var(--ink); }
+  .summary-card h2 { font-size: 20px; font-weight: 500; margin: 0 0 8px; color: var(--ink); }
   .summary-card .summary-desc { font-size: 14.5px; line-height: 1.6; color: var(--ink-dim); margin: 0; }
 
   .share-box {
@@ -447,7 +453,7 @@
     border-radius: 12px;
   }
   .share-row { display: flex; gap: 10px; margin-top: 12px; }
-  .share-row input { flex: 1; border: 1px solid var(--line); padding: 10px 14px; border-radius: 20px; font: inherit; color: var(--ink); }
+  .share-row input { flex: 1; border: 1px solid var(--line); padding: 10px 14px; border-radius: 20px; font: inherit; color: var(--ink); min-width: 0; }
   @media (max-width: 640px) {
     .share-row { flex-direction: column; }
     .share-row button { width: 100%; }
@@ -479,11 +485,30 @@
     font-size: 13px;
     color: var(--muted);
   }
+  html { scroll-padding-top: 80px; }
+  :focus-visible { outline: 3px solid var(--ethical-blue); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+  }
 </style>
 </head>
 <body>
 <div class="ethical-bar"></div>
-<div id="app"></div>
+<div id="app">
+  <!-- Replaced by the test as soon as the script runs. Kept for search engines and for browsers without JavaScript. -->
+  <main class="card-container">
+    <h1>Qual é a sua visão moral do mundo?</h1>
+    <p class="lede">Toda decisão que envolve outros seres carrega uma teoria sobre como devemos agir, sobre quem merece consideração e sobre o que significa dizer que algo é "certo" ou "errado". Este quiz ajuda a nomear os fundamentos que você já usa.</p>
+    <p class="lede"><a href="map.html#pt">Ver o mapa completo do teste</a></p>
+    <div lang="en">
+      <h2>What is your moral worldview?</h2>
+      <p class="lede">Every decision involving other beings carries a theory about how we should act, who deserves consideration, and what it means to call something "right" or "wrong". This quiz helps name the foundations you already use.</p>
+      <p class="lede"><a href="map.html#en">See the full test map</a></p>
+    </div>
+    <noscript><p class="lede">Para fazer o teste, ative o JavaScript no navegador. <span lang="en">To take the test, turn on JavaScript in your browser.</span></p></noscript>
+  </main>
+</div>
 
 <script>
 function detectLang(){
@@ -530,6 +555,8 @@ const UI_PT = {
   linkCopied:'✓ Link copiado!',
   mapButton:'Ver o mapa completo do teste',
   helpLabel:'Ver explicação',
+  mapYou:'Você está em:',
+  mapNone:'Nenhum anel marcado: você não atribuiu consideração moral direta a nenhuma das categorias.',
   sharedKicker:'RESULTADO COMPARTILHADO',
   sharedTitle:'Alguém compartilhou este mapa ético com você',
   sharedLede:'Esta pessoa respondeu ao teste de visão moral e chegou a este perfil. Faça o teste você também para descobrir o seu.',
@@ -577,6 +604,8 @@ const UI_EN = {
   linkCopied:'✓ Link copied!',
   mapButton:'See the full test map',
   helpLabel:'See explanation',
+  mapYou:'You are at:',
+  mapNone:'No ring marked: you did not assign direct moral consideration to any of the categories.',
   sharedKicker:'SHARED RESULT',
   sharedTitle:'Someone shared this ethical map with you',
   sharedLede:'This person took the moral outlook test and reached this profile. Take the test yourself to discover your own.',
@@ -935,13 +964,13 @@ const PARTS_PT = [
              title = 'Ecocentrismo / Holismo Ambiental';
              desc = 'O valor moral primário reside, na sua visão, no equilíbrio da rede ecológica como um todo. Você concebe a natureza como um sistema interdependente, podendo priorizar a saúde estrutural desse sistema sobre a vida de organismos individuais.';
              level = 4;
-          } else if (hasHum) {
+          } else if (hasHum && !hasDig) {
              title = 'Antropocentrismo Exclusivo';
              level = 4;
              desc = 'Sua consideração ética central se restringe à espécie humana. Os demais animais e o meio ambiente são vistos primariamente sob um enfoque instrumental, recebendo no máximo consideração indireta, derivada do interesse que representam para as sociedades humanas.';
           } else if (sels.length === 0) {
              title = 'Nenhuma Consideração Moral Direta Atribuída';
-             level = 2;
+             level = 0;
              desc = 'Você não atribuiu consideração moral direta a nenhuma das categorias listadas. Isso pode refletir ceticismo sobre a própria ideia de "consideração moral", ou apenas que nenhuma opção capturou bem sua visão — vale revisitar essa pergunta com calma.';
           } else {
              title = 'Pluralismo Moral Atípico';
@@ -955,8 +984,18 @@ const PARTS_PT = [
 
           let text = desc;
 
+          // Whatever was selected but is not part of the result's name is said in words.
+          const named = hasSen ? ['Animais Sencientes', 'IAs e Robôs Sencientes', 'Ecossistemas']
+            : (hasHum && hasBio) ? ['Humanos', 'Toda Vida Orgânica']
+            : hasBio ? ['Toda Vida Orgânica']
+            : (hasHum && hasEco) ? ['Humanos', 'Ecossistemas']
+            : hasEco ? ['Ecossistemas']
+            : sels;
+          const unnamed = sels.filter(s => !named.includes(s));
+          if (unnamed.length > 0) text += ' Você também marcou: ' + unnamed.join(', ') + '. O nome deste resultado não mostra essa parte da sua resposta.';
+
           if (conflito) {
-            text += ' Atenção: há uma tensão em sua posição. Ao dar valor ao ecossistema como um todo sem incluir a senciência (animal ou humana) entre suas prioridades, sua teoria pode, em situações extremas, justificar sacrificar indivíduos sensíveis e inocentes em nome do equilíbrio do sistema. Vale refletir sobre qual desses valores deve prevalecer em caso de conflito real.';
+            text += ' Atenção: há uma tensão em sua posição. Ao dar valor ao ecossistema como um todo sem incluir ' + (hasHum ? 'os outros animais sencientes' : 'a senciência (animal ou humana)') + ' entre suas prioridades, sua teoria pode, em situações extremas, justificar sacrificar indivíduos sensíveis e inocentes em nome do equilíbrio do sistema. Vale refletir sobre qual desses valores deve prevalecer em caso de conflito real.';
           }
 
           return {
@@ -1018,6 +1057,7 @@ const PARTS_PT = [
           {label:'Uma regra só é válida se ninguém, agindo de boa-fé, pudesse recusá-la com uma razão de peso', val:'Escanloniano'},
           {label:'Esse "véu da ignorância" deveria esconder também a espécie a que pertencemos, não só nossa posição social', val:'Estendido'}
         ],
+        noneOption:'Nenhuma destas opções descreve minha visão',
         nextIfSelected:'r_contract_multi',
         nextIfNone:'r_contract_multi'
       },
@@ -1455,13 +1495,13 @@ const PARTS_EN = [
              title = 'Ecocentrism / Environmental Holism';
              desc = 'Primary moral value resides, in your view, in the balance of the ecological web as a whole. You see nature as an interdependent system, potentially prioritizing the structural health of that system over the lives of individual organisms.';
              level = 4;
-          } else if (hasHum) {
+          } else if (hasHum && !hasDig) {
              title = 'Exclusive Anthropocentrism';
              level = 4;
              desc = 'Your core ethical consideration is restricted to the human species. Other animals and the environment are viewed primarily through an instrumental lens, receiving at most indirect consideration derived from the interest they hold for human societies.';
           } else if (sels.length === 0) {
              title = 'No Direct Moral Consideration Assigned';
-             level = 2;
+             level = 0;
              desc = 'You did not assign direct moral consideration to any of the listed categories. This might reflect skepticism about the very idea of "moral consideration", or simply that no option captured your view well — it may be worth revisiting this question calmly.';
           } else {
              title = 'Atypical Moral Pluralism';
@@ -1475,8 +1515,18 @@ const PARTS_EN = [
 
           let text = desc;
 
+          // Whatever was selected but is not part of the result's name is said in words.
+          const named = hasSen ? ['Sentient Animals', 'Sentient AIs and Robots', 'Ecosystems']
+            : (hasHum && hasBio) ? ['Humans', 'All Organic Life']
+            : hasBio ? ['All Organic Life']
+            : (hasHum && hasEco) ? ['Humans', 'Ecosystems']
+            : hasEco ? ['Ecosystems']
+            : sels;
+          const unnamed = sels.filter(s => !named.includes(s));
+          if (unnamed.length > 0) text += ' You also selected: ' + unnamed.join(', ') + '. The name of this result does not show that part of your answer.';
+
           if (conflito) {
-            text += ' Warning: there is a tension in your position. By valuing the ecosystem as a whole without including sentience (animal or human) among your priorities, your theory could, in extreme scenarios, justify sacrificing sentient, innocent individuals for the sake of the system\'s balance. It is worth reflecting on which of these values should prevail in a real conflict.';
+            text += ' Warning: there is a tension in your position. By valuing the ecosystem as a whole without including ' + (hasHum ? 'the other sentient animals' : 'sentience (animal or human)') + ' among your priorities, your theory could, in extreme scenarios, justify sacrificing sentient, innocent individuals for the sake of the system\'s balance. It is worth reflecting on which of these values should prevail in a real conflict.';
           }
 
           return {
@@ -1536,6 +1586,7 @@ const PARTS_EN = [
           {label:'A rule is only valid if no one, acting in good faith, could reasonably reject it', val:'Scanlonian'},
           {label:'That "veil of ignorance" should also hide which species we belong to, not just our social position', val:'Extended'}
         ],
+        noneOption:'None of these options describes my view',
         nextIfSelected:'r_contract_multi',
         nextIfNone:'r_contract_multi'
       },
@@ -1970,7 +2021,11 @@ window.copyShareLink = function(){
 
   function showCopied(){
     btn.textContent = ui.linkCopied;
-    setTimeout(() => { btn.textContent = originalText; }, 1800);
+    document.getElementById('copy-status').textContent = ui.linkCopied;
+    setTimeout(() => {
+      btn.textContent = originalText;
+      document.getElementById('copy-status').textContent = '';
+    }, 1800);
   }
 
   function fallbackCopy(){
@@ -2094,7 +2149,7 @@ function renderSharedItems(container, ui, items){
     return `
       <div class="summary-card">
         <p class="stage">${esc(stage)}</p>
-        <h3>${esc(label)}</h3>
+        <h2>${esc(label)}</h2>
         ${meta && meta.length > 0 ? `<div class="result-meta" style="margin:0 0 12px;">${meta.map(m => `<div class="result-meta-item"><span class="meta-label">${esc(m.label)}:</span> <span class="meta-value">${esc(m.value)}</span></div>`).join('')}</div>` : ''}
         ${desc ? `<p class="summary-desc">${esc(desc)}</p>` : ''}
       </div>
@@ -2186,7 +2241,7 @@ function renderIntro(container){
     </div>
     <div class="card-container">
       <div style="text-align:center;">
-        <svg class="rings" viewBox="0 0 100 100">
+        <svg class="rings" aria-hidden="true" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="15"></circle>
           <circle cx="50" cy="50" r="28"></circle>
           <circle cx="50" cy="50" r="41"></circle>
@@ -2268,14 +2323,14 @@ function renderQuestion(container){
       <div class="test-progress-row">
         <span>${p.label}</span>
       </div>
-      <div class="test-progress-track">
+      <div class="test-progress-track" role="progressbar" aria-label="${esc(ui.progressLabel)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progressPct)}">
         <div class="test-progress-fill" style="width: ${progressPct}%"></div>
       </div>
     </div>
     
     <div class="card-container">
       <p class="part-label">${p.label}</p>
-      <h2 class="qtext">${esc(n.text)}${n.help ? ` <button class="help-btn" onclick="document.getElementById('help-panel').classList.toggle('open')" aria-label="${esc(ui.helpLabel)}">?</button>` : ''}</h2>
+      <h1 class="qtext">${esc(n.text)}${n.help ? ` <button class="help-btn" aria-expanded="false" aria-controls="help-panel" onclick="this.setAttribute('aria-expanded', document.getElementById('help-panel').classList.toggle('open'))" aria-label="${esc(ui.helpLabel)}">?</button>` : ''}</h1>
       ${n.help ? `<div class="help-panel" id="help-panel">${n.help}</div>` : ''}
   `;
 
@@ -2401,13 +2456,13 @@ function renderPartResult(container){
       <div class="test-progress-row">
         <span>${p.label} — ${ui.resultWord}</span>
       </div>
-      <div class="test-progress-track">
+      <div class="test-progress-track" role="progressbar" aria-label="${esc(ui.progressLabel)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(((partIndex+1) / getData().length) * 100)}">
         <div class="test-progress-fill" style="width: ${((partIndex+1) / getData().length) * 100}%"></div>
       </div>
     </div>
     <div class="card-container">
       <p class="result-tag">${esc(r.tag || p.label)}</p>
-      <h2 class="result-title">${esc(r.title)}</h2>
+      <h1 class="result-title">${esc(r.title)}</h1>
       ${r.meta && r.meta.length > 0 ? `<div class="result-meta">${r.meta.map(m => `<div class="result-meta-item"><span class="meta-label">${esc(m.label)}:</span> <span class="meta-value">${esc(m.value)}</span></div>`).join('')}</div>` : ''}
       ${r.body.map(para => `<p class="lede">${esc(para)}</p>`).join('')}
   `;
@@ -2421,10 +2476,10 @@ function renderPartResult(container){
     r.accordion.forEach((acc, i) => {
       html += `
         <div class="accordion-item" id="acc-${i}">
-          <button class="accordion-header" onclick="document.getElementById('acc-${i}').classList.toggle('active')">
+          <button class="accordion-header" aria-expanded="false" aria-controls="acc-body-${i}" onclick="this.setAttribute('aria-expanded', document.getElementById('acc-${i}').classList.toggle('active'))">
             ${esc(acc.title)}
           </button>
-          <div class="accordion-body"><p>${esc(acc.text)}</p></div>
+          <div class="accordion-body" id="acc-body-${i}"><p>${esc(acc.text)}</p></div>
         </div>
       `;
     });
@@ -2444,7 +2499,7 @@ window.continuePart = function(){
   const p = currentPart(), n = p.nodes[nodeId]; 
   let r = n.type === 'dynamicResult' ? n.render(answers) : n;
   
-  const level = r.level || answers.circleLevel || 3;
+  const level = r.level ?? answers.circleLevel ?? 3; // 0 = no ring
   const shareIndex = encodePartMoves(currentPartMoves);
   
   partResults[partIndex] = {
@@ -2474,7 +2529,7 @@ window.continuePart = function(){
 function renderMoralMapSvg(level){
   const levelsCount = 6;
   const cx = 200, cy = 180, maxR = 150;
-  let svg = `<svg class="moral-map-svg" viewBox="0 0 400 340">`;
+  let svg = `<svg class="moral-map-svg" viewBox="0 0 400 340" aria-hidden="true">`;
   svg += `<defs>`;
   
   const labels = currentLang === 'en' 
@@ -2507,6 +2562,9 @@ function renderMoralMapSvg(level){
   }
 
   svg += `</svg>`;
+  // The words inside the drawing shrink on phones, so the result is also written below it.
+  const ui = getUI();
+  svg += `<p class="map-caption">${esc(level >= 1 ? ui.mapYou + ' ' + labels[level-1] + '.' : ui.mapNone)}</p>`;
   return svg;
 }
 
@@ -2528,7 +2586,7 @@ function renderFinal(container){
     return `
       <div class="summary-card">
         <p class="stage">${esc(ui.stages[i] || ('Part ' + (i+1)))}</p>
-        <h3>${esc(r.title || '')}</h3>
+        <h2>${esc(r.title || '')}</h2>
         ${r.tag ? `<p class="lede" style="font-size:13px; margin:0 0 8px 0; color:var(--ethical-blue);">${esc(r.tag)}</p>` : ''}
         ${r.meta && r.meta.length > 0 ? `<div class="result-meta" style="margin:0 0 12px;">${r.meta.map(m => `<div class="result-meta-item"><span class="meta-label">${esc(m.label)}:</span> <span class="meta-value">${esc(m.value)}</span></div>`).join('')}</div>` : ''}
         ${r.desc ? `<p class="lede" style="font-size:14px; margin:0;">${esc(r.desc)}</p>` : ''}
@@ -2549,17 +2607,18 @@ function renderFinal(container){
       <p class="lede" style="margin-top:32px; text-align:center;">${ui.closing[0]}</p>
 
       <div class="share-box">
-        <h3 style="font-size:16px; margin:0 0 8px;">${ui.shareTitle}</h3>
+        <h2 style="font-size:16px; margin:0 0 8px;">${ui.shareTitle}</h2>
         <p style="font-size:14px; margin:0; color:var(--muted);">${ui.shareText}</p>
         <div class="share-row">
-          <input type="text" id="share-link-input" readonly value="${esc(buildShareUrl())}">
+          <input type="text" id="share-link-input" aria-label="${esc(ui.shareTitle)}" readonly value="${esc(buildShareUrl())}">
           <button class="lang-btn" id="share-copy-btn" aria-describedby="share-warning" onclick="copyShareLink()">${ui.copyLink}</button>
         </div>
+        <p class="sr-only" role="status" id="copy-status"></p>
         <p class="share-warning" id="share-warning">${esc(ui.shareWarning)}</p>
       </div>
 
       <div style="text-align:center; margin-top:16px;">
-        <a class="cta" style="display:inline-flex;" href="map.html" target="_blank" rel="noopener">${ui.mapButton}</a>
+        <a class="cta" style="display:inline-flex;" href="map.html#${currentLang}" target="_blank" rel="noopener">${ui.mapButton}</a>
       </div>
 
       <div class="restart-btn-wrap">
@@ -2579,6 +2638,9 @@ function renderFinal(container){
   `;
   container.innerHTML = html;
 }
+
+// Pasting a result link in a tab that is already open only changes the part after "#".
+window.addEventListener('hashchange', () => { if(location.hash.length > 1) location.reload(); });
 
 window.addEventListener('DOMContentLoaded', init);
 </script>
